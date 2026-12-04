@@ -39,37 +39,17 @@ export class Twin3DController {
   }
 
   _fixSketchUpMaterials() {
-    // Corrige los artefactos tipicos de la exportacion SketchUp -> glTF/GLB:
-    // 1) SketchUp exporta los 96 materiales opacos con metallicFactor=0.5 y roughness=0.5,
-    //    lo que convierte plasticos negros, marcos y patas de mesas en gris metalico lavado.
-    // 2) Material-81..84 (paneles negros de los gabinetes de PC) traen emissiveFactor=0.2
-    //    (lavando el negro a gris) y sus planos de imagen apuntan hacia adentro, por lo que
-    //    requieren doubleSided=true mientras la caja interior blanca mantiene doubleSided=false.
+    // Corrige Z-fighting de exportacion SketchUp:
+    // Los 96 materiales opacos vienen con doubleSided=true y alphaMode=MASK sobre caras
+    // frontales/traseras coplanares (gabinetes de PC y mesas). Activar front-face culling
+    // (doubleSided=false) y OPAQUE elimina las rayas diagonales sin modificar el .glb.
     const model = this.viewer?.model;
     if (!model || !model.materials) return;
-
-    const pcPanelMats = new Set(["Material-81", "Material-82", "Material-83", "Material-84"]);
-
     for (const mat of model.materials) {
       try {
-        const isTransparent = mat.getAlphaMode() === "BLEND";
-        const name = mat.name || "";
-
-        if (!isTransparent) {
+        if (mat.getAlphaMode() !== "BLEND") {
           mat.setAlphaMode("OPAQUE");
-          // Mantener visibles los paneles texturizados de los gabinetes de PC
-          mat.setDoubleSided(pcPanelMats.has(name));
-        }
-
-        // Quitar brillo emisivo grisaceo que lava las texturas negras de los gabinetes
-        if (typeof mat.setEmissiveFactor === "function") {
-          mat.setEmissiveFactor([0, 0, 0]);
-        }
-
-        // Corregir acabado metalico artificial (0.5 -> mate 0.05) para fidelidad con SketchUp
-        if (mat.pbrMetallicRoughness && !isTransparent) {
-          mat.pbrMetallicRoughness.setMetallicFactor(0.05);
-          mat.pbrMetallicRoughness.setRoughnessFactor(0.88);
+          mat.setDoubleSided(false);
         }
       } catch {
         // Ignorar materiales no compatibles
