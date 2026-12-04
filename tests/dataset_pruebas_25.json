@@ -1,0 +1,56 @@
+{
+  "descripcion": "Dataset oficial de 25 pruebas (Seccion 6.1): 20 lecturas validas + 5 lecturas corruptas documentadas",
+  "lecturas_validas": [
+    {"puesto_id": "NODO-RACK", "variable": "temperatura", "valor": 25.4, "unidad": "C", "marca_tiempo": "2026-12-04T09:00:00-06:00"},
+    {"puesto_id": "NODO-RACK", "variable": "humedad", "valor": 52.0, "unidad": "%", "marca_tiempo": "2026-12-04T09:00:00-06:00"},
+    {"puesto_id": "NODO-RACK", "variable": "ocupacion", "valor": 0, "unidad": "personas", "marca_tiempo": "2026-12-04T09:00:00-06:00"},
+    {"puesto_id": "NODO-RACK", "variable": "consumo_w", "valor": 305.0, "unidad": "W", "marca_tiempo": "2026-12-04T09:00:00-06:00"},
+
+    {"puesto_id": "NODO-FILA-IZQ", "variable": "temperatura", "valor": 23.8, "unidad": "C", "marca_tiempo": "2026-12-04T10:00:00-06:00"},
+    {"puesto_id": "NODO-FILA-IZQ", "variable": "humedad", "valor": 56.5, "unidad": "%", "marca_tiempo": "2026-12-04T10:00:00-06:00"},
+    {"puesto_id": "NODO-FILA-IZQ", "variable": "ocupacion", "valor": 5, "unidad": "personas", "marca_tiempo": "2026-12-04T10:00:00-06:00"},
+    {"puesto_id": "NODO-FILA-IZQ", "variable": "consumo_w", "valor": 710.0, "unidad": "W", "marca_tiempo": "2026-12-04T10:00:00-06:00"},
+
+    {"puesto_id": "NODO-ISLA-CEN", "variable": "temperatura", "valor": 24.5, "unidad": "C", "marca_tiempo": "2026-12-04T11:00:00-06:00"},
+    {"puesto_id": "NODO-ISLA-CEN", "variable": "humedad", "valor": 55.0, "unidad": "%", "marca_tiempo": "2026-12-04T11:00:00-06:00"},
+    {"puesto_id": "NODO-ISLA-CEN", "variable": "ocupacion", "valor": 10, "unidad": "personas", "marca_tiempo": "2026-12-04T11:00:00-06:00"},
+    {"puesto_id": "NODO-ISLA-CEN", "variable": "consumo_w", "valor": 1410.0, "unidad": "W", "marca_tiempo": "2026-12-04T11:00:00-06:00"},
+
+    {"puesto_id": "NODO-FILA-DER", "variable": "temperatura", "valor": 26.2, "unidad": "C", "marca_tiempo": "2026-12-04T14:30:00-06:00"},
+    {"puesto_id": "NODO-FILA-DER", "variable": "humedad", "valor": 51.0, "unidad": "%", "marca_tiempo": "2026-12-04T14:30:00-06:00"},
+    {"puesto_id": "NODO-FILA-DER", "variable": "ocupacion", "valor": 4, "unidad": "personas", "marca_tiempo": "2026-12-04T14:30:00-06:00"},
+    {"puesto_id": "NODO-FILA-DER", "variable": "consumo_w", "valor": 585.0, "unidad": "W", "marca_tiempo": "2026-12-04T14:30:00-06:00"},
+
+    {"puesto_id": "NODO-DOCENTE", "variable": "temperatura", "valor": 23.1, "unidad": "C", "marca_tiempo": "2026-12-04T15:00:00-06:00"},
+    {"puesto_id": "NODO-DOCENTE", "variable": "humedad", "valor": 57.5, "unidad": "%", "marca_tiempo": "2026-12-04T15:00:00-06:00"},
+    {"puesto_id": "NODO-DOCENTE", "variable": "ocupacion", "valor": 1, "unidad": "personas", "marca_tiempo": "2026-12-04T15:00:00-06:00"},
+    {"puesto_id": "NODO-DOCENTE", "variable": "consumo_w", "valor": 455.0, "unidad": "W", "marca_tiempo": "2026-12-04T15:00:00-06:00"}
+  ],
+  "lecturas_corruptas": [
+    {
+      "caso": "Humedad relativa de 150 % (fuera de rango fisico)",
+      "esperado": "anomalia",
+      "payload": {"puesto_id": "NODO-FILA-IZQ", "variable": "humedad", "valor": 150.0, "unidad": "%", "marca_tiempo": "2026-12-04T16:00:00-06:00"}
+    },
+    {
+      "caso": "Temperatura nula",
+      "esperado": "422",
+      "payload": {"puesto_id": "NODO-RACK", "variable": "temperatura", "valor": null, "unidad": "C", "marca_tiempo": "2026-12-04T16:01:00-06:00"}
+    },
+    {
+      "caso": "Unidad no reconocida 'K'",
+      "esperado": "422",
+      "payload": {"puesto_id": "NODO-RACK", "variable": "temperatura", "valor": 298.15, "unidad": "K", "marca_tiempo": "2026-12-04T16:02:00-06:00"}
+    },
+    {
+      "caso": "Marca de tiempo con formato corrupto",
+      "esperado": "422",
+      "payload": {"puesto_id": "NODO-ISLA-CEN", "variable": "temperatura", "valor": 24.0, "unidad": "C", "marca_tiempo": "fecha-corrupta-99-99"}
+    },
+    {
+      "caso": "Ocupacion negativa de -3 personas (fuera de rango fisico)",
+      "esperado": "anomalia",
+      "payload": {"puesto_id": "NODO-ISLA-CEN", "variable": "ocupacion", "valor": -3, "unidad": "personas", "marca_tiempo": "2026-12-04T16:04:00-06:00"}
+    }
+  ]
+}
