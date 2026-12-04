@@ -1,0 +1,68 @@
+erDiagram
+    zonas_puestos ||--o{ lecturas_laboratorio : "registra"
+    zonas_puestos ||--o{ alertas : "genera"
+    zonas_puestos ||--o{ telemetria_equipos : "aloja"
+    lecturas_laboratorio ||--o{ alertas : "dispara"
+    usuarios ||--o{ bitacora_respaldos : "ejecuta"
+
+    zonas_puestos {
+        varchar id PK
+        varchar nombre
+        varchar tipo_zona
+        text descripcion
+        jsonb coords_3d_json
+        boolean activo
+    }
+
+    lecturas_laboratorio {
+        bigserial id PK
+        varchar puesto_id FK
+        varchar variable
+        numeric valor
+        varchar unidad
+        timestamptz marca_tiempo
+        boolean es_anomalia
+        varchar motivo_anomalia
+    }
+
+    alertas {
+        bigserial id PK
+        varchar puesto_id FK
+        bigint lectura_id FK
+        varchar variable
+        numeric valor_detectado
+        varchar umbral_ref
+        varchar severidad
+        varchar estado
+        timestamptz creada_en
+    }
+
+    telemetria_equipos {
+        bigserial id PK
+        varchar zona_id FK
+        varchar equipo_id
+        varchar estado_energia
+        numeric cpu_pct
+        numeric ram_pct
+        numeric uptime_horas
+        varchar origen
+        timestamptz marca_tiempo
+    }
+
+    usuarios {
+        serial id PK
+        varchar username UK
+        varchar password_hash
+        varchar rol
+        boolean activo
+        timestamptz creado_en
+    }
+
+    bitacora_respaldos {
+        serial id PK
+        int usuario_id FK
+        varchar archivo_sql
+        int tamano_kb
+        varchar estado
+        timestamptz ejecutado_en
+    }

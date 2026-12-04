@@ -1,0 +1,31 @@
+flowchart TB
+    subgraph C5["CAPA 5: APLICACIÓN Y VISUALIZACIÓN (Nginx Offline)"]
+        UI1["Gemelo Digital 3D (<model-viewer> + lab_ulsa.glb)"]
+        UI2["Dashboard Analítico (Chart.js local + KPIs)"]
+        UI3["Panel de Alertas + Telemetría PCs + Exportación CSV"]
+    end
+
+    subgraph C4["CAPA 4: PERSISTENCIA Y GESTIÓN DE DATOS (PostgreSQL 16)"]
+        DB1["zonas_puestos + lecturas_laboratorio"]
+        DB2["alertas + telemetria_equipos"]
+        DB3["usuarios + bitacora_respaldos"]
+    end
+
+    subgraph C3["CAPA 3: PROCESAMIENTO Y REGLAS DE NEGOCIO (FastAPI)"]
+        API1["Validación 2 Niveles Pydantic + Rango Físico (RF-02)"]
+        API2["Motor de Umbrales y Alertas (RF-05)"]
+        API3["Logging Rotativo (logs/sistema.log) + Auto-Seed"]
+    end
+
+    subgraph C2["CAPA 2: CONECTIVIDAD E INTEROPERABILIDAD"]
+        NET1["HTTP/REST JSON UTF-8 + OpenAPI /docs"]
+        NET2["X-API-Key (Ingesta) | JWT + RBAC (Web)"]
+    end
+
+    subgraph C1["CAPA 1: CAPTURA (PROTOTIPO + HARDWARE DE REFERENCIA)"]
+        SRC1["Simulador Python (7 días + vivo 60 s)"]
+        SRC2["Agente Real PC (psutil: CPU, RAM, Uptime)"]
+        SRC3["Referencia Futura: Nodos ESP32 (SHT31, VL53L1X, RS485)"]
+    end
+
+    C1 --> C2 --> C3 --> C4 --> C5

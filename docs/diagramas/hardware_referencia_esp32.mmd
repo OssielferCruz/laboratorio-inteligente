@@ -1,0 +1,29 @@
+flowchart TB
+    API["API FastAPI ULSA\nPOST /api/v1/lecturas (Wi-Fi + X-API-Key)"]
+
+    subgraph N1["NODO AMBIENTAL (x3: Rack, Fila Izq, Fila Der)"]
+        E1["ESP32 DevKit V1\nFuente 5V reg. -> VIN"]
+        S1["Sensirion SHT31-D\nVIN->3V3 | GND->GND\nSDA->GPIO21 | SCL->GPIO22 (pull-up 4.7k)"]
+        E1 <--> S1
+    end
+
+    subgraph N2["NODO OCUPACIÓN (x1: Puerta + Techo)"]
+        E2["ESP32 DevKit V1\nFuente 5V reg. -> VIN"]
+        T1["VL53L1X #1 Exterior\nSDA/SCL->GPIO21/22 | XSHUT->GPIO18 (0x30)"]
+        T2["VL53L1X #2 Interior\nSDA/SCL->GPIO21/22 | XSHUT->GPIO19 (0x31)"]
+        R1["Radar HLK-LD2410C\nUART2 256kbps: TX->GPIO16 | RX->GPIO17 | 5V"]
+        E2 <--> T1
+        E2 <--> T2
+        E2 <--> R1
+    end
+
+    subgraph N3["NODO ELÉCTRICO (x1: Subtablero Breakers)"]
+        E3["ESP32 DevKit V1\nFuente 5V reg. -> VIN"]
+        RS["Transceptor XY-485 / MAX485\nRXD->GPIO17 | TXD->GPIO16 | 3V3\n(DE/RE->GPIO4 si MAX485)"]
+        M1["Bus Modbus RTU (A+/B-, 120 Ohm)\n4x Medidores SDM120 / PZEM-004T v3\n(Filas PC, Rack, Iluminación, A/C)"]
+        E3 <--> RS <--> M1
+    end
+
+    N1 -- "HTTP/JSON" --> API
+    N2 -- "HTTP/JSON" --> API
+    N3 -- "HTTP/JSON" --> API

@@ -1,0 +1,9 @@
+flowchart LR
+    A["1. Captura\nSimulador / Agente PC\n(JSON + X-API-Key)"] --> B{"2. Validación Nivel 1\nPydantic v2\n(Tipos, ISO-8601, Unidad)"}
+    B -- "Inválido" --> B1["Rechazo HTTP 422\nRegistro en sistema.log"]
+    B -- "Válido" --> C{"3. Validación Nivel 2\nRango físico plausible"}
+    C -- "Fuera de rango\n(ej. Hum 150%, Ocup -3)" --> C1["Persistir con\nes_anomalia = TRUE\nExcluido de gráficas\nLog en sistema.log"]
+    C -- "Plausible" --> D["4. Persistencia\nPostgreSQL 16\n(lecturas_laboratorio)"]
+    D --> E{"5. Motor de Umbrales\n(RF-05)"}
+    E -- "Supera umbral" --> F["Insertar en tabla alertas\nSeveridad media/alta\nHotspot 3D -> ROJO PULSANTE"]
+    E -- "Normal" --> G["Estado Normal\nHotspot 3D -> VERDE\nActualización Dashboard"]
