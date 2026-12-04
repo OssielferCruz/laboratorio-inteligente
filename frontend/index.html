@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoreo Inteligente — Laboratorio de Cibernética Electrónica (ULSA)</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Librerias 100% locales (CERO CDNs externos para demo offline) -->
+  <script src="js/lib/chart.umd.min.js" defer></script>
+  <script type="module" src="js/lib/model-viewer.min.js"></script>
+</head>
+<body>
+  <!-- Pantalla de inicio de sesion JWT -->
+  <section id="login-screen" class="login-overlay" aria-label="Inicio de sesión">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-badge">ULSA · LEÓN</span>
+        <h1>Sistema Inteligente de Monitoreo</h1>
+        <p>Laboratorio de Cibernética Electrónica · Gemelo Digital 3D y Telemetría</p>
+      </div>
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-username">Usuario</label>
+          <input id="login-username" name="username" type="text" autocomplete="username" required placeholder="admin o mantenimiento" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Contraseña</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••" />
+        </div>
+        <p id="login-error" class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full">Iniciar sesión</button>
+      </form>
+      <div class="login-footer">
+        <small>Acceso protegido mediante JWT y control de roles (RBAC).</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aplicacion principal -->
+  <div id="app-shell" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-title">
+        <span class="brand-pill">ULSA</span>
+        <div>
+          <h1>Laboratorio de Cibernética Electrónica</h1>
+          <p class="subtitle">Monitoreo Ambiental, Energético, Ocupación y Telemetría de Equipos</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="sync-status" class="status-pill status-ok" aria-live="polite">Conectado</span>
+        <span id="user-badge" class="user-badge"></span>
+        <a href="/docs" target="_blank" rel="noopener" class="btn btn-outline btn-sm">API /docs</a>
+        <button id="btn-logout" type="button" class="btn btn-outline btn-sm">Salir</button>
+      </div>
+    </header>
+
+    <!-- Barra de filtros y acciones -->
+    <section class="toolbar" aria-label="Controles de consulta y acciones">
+      <div class="toolbar-group">
+        <label for="select-zona">Zona:</label>
+        <select id="select-zona">
+          <option value="">Todas las zonas (5)</option>
+          <option value="NODO-RACK">NODO-RACK — Rack de Servidores</option>
+          <option value="NODO-FILA-IZQ">NODO-FILA-IZQ — Fila Izquierda</option>
+          <option value="NODO-ISLA-CEN">NODO-ISLA-CEN — Isla Central</option>
+          <option value="NODO-FILA-DER">NODO-FILA-DER — Fila Derecha</option>
+          <option value="NODO-DOCENTE">NODO-DOCENTE — Puesto Docente</option>
+        </select>
+
+        <label for="select-periodo">Periodo:</label>
+        <select id="select-periodo">
+          <option value="24">Últimas 24 horas</option>
+          <option value="168" selected>Últimos 7 días</option>
+        </select>
+
+        <label for="input-fecha-inicio">Desde:</label>
+        <input id="input-fecha-inicio" type="datetime-local" />
+
+        <label for="input-fecha-fin">Hasta:</label>
+        <input id="input-fecha-fin" type="datetime-local" />
+
+        <button id="btn-aplicar-filtros" type="button" class="btn btn-secondary btn-sm">Filtrar</button>
+        <button id="btn-exportar-csv" type="button" class="btn btn-primary btn-sm">Exportar CSV</button>
+      </div>
+
+      <div id="admin-controls" class="toolbar-group admin-only" hidden>
+        <button id="btn-inyectar-demo" type="button" class="btn btn-danger btn-sm">Inyectar Demo en Vivo</button>
+        <button id="btn-respaldo" type="button" class="btn btn-outline btn-sm">Respaldo pg_dump</button>
+      </div>
+    </section>
+
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden></div>
+
+    <main class="dashboard-grid">
+      <!-- Fila 1: KPIs -->
+      <section class="kpi-row" aria-label="Indicadores principales">
+        <article class="kpi-card" id="kpi-temperatura">
+          <div class="kpi-header">
+            <span class="kpi-label">Temperatura Ambiente</span>
+            <span class="kpi-trend" data-field="tendencia">—</span>
+          </div>
+          <div class="kpi-value" data-field="actual">-- °C</div>
+          <div class="kpi-meta">
+            <span>Prom: <strong data-field="promedio">--</strong></span>
+            <span>Mín/Máx: <strong data-field="minmax">--</strong></span>
+          </div>
+          <div class="kpi-limit">Umbral normal: 18.0 – 28.0 °C</div>
+        </article>
+
+        <article class="kpi-card" id="kpi-humedad">
+          <div class="kpi-header">
+            <span class="kpi-label">Humedad Relativa</span>
+            <span class="kpi-trend" data-field="tendencia">—</span>
+          </div>
+          <div class="kpi-value" data-field="actual">-- %</div>
+          <div class="kpi-meta">
+            <span>Prom: <strong data-field="promedio">--</strong></span>
+            <span>Mín/Máx: <strong data-field="minmax">--</strong></span>
+          </div>
+          <div class="kpi-limit">Umbral normal: 40.0 – 70.0 %</div>
+        </article>
+
+        <article class="kpi-card" id="kpi-ocupacion">
+          <div class="kpi-header">
+            <span class="kpi-label">Ocupación del Aula</span>
+            <span class="kpi-trend" data-field="tendencia">—</span>
+          </div>
+          <div class="kpi-value" data-field="actual">-- personas</div>
+          <div class="kpi-meta">
+            <span>Prom: <strong data-field="promedio">--</strong></span>
+            <span>Mín/Máx: <strong data-field="minmax">--</strong></span>
+          </div>
+          <div class="kpi-limit">Horario: L–V 07–21h · S 08–17h</div>
+        </article>
+
+        <article class="kpi-card" id="kpi-consumo_w">
+          <div class="kpi-header">
+            <span class="kpi-label">Consumo Eléctrico (TI + Luz)</span>
+            <span class="kpi-trend" data-field="tendencia">—</span>
+          </div>
+          <div class="kpi-value" data-field="actual">-- W</div>
+          <div class="kpi-meta">
+            <span>Energía: <strong data-field="kwh">-- kWh</strong></span>
+            <span>Mín/Máx: <strong data-field="minmax">--</strong></span>
+          </div>
+          <div class="kpi-limit">Umbral: &gt;4,500 W diurno · &gt;500 W nocturno</div>
+        </article>
+      </section>
+
+      <!-- Fila 2: Gemelo Digital 3D + Graficas -->
+      <section class="panel twin-panel" aria-label="Gemelo Digital 3D del Laboratorio">
+        <div class="panel-header">
+          <div>
+            <h2>Gemelo Digital 3D (lab_ulsa.glb)</h2>
+            <p class="panel-desc">Haz clic en cualquier pin de zona para filtrar gráficas, alertas y PCs.</p>
+          </div>
+          <div class="legend-inline">
+            <span class="legend-dot dot-ok"></span> Normal
+            <span class="legend-dot dot-alert"></span> Alerta activa
+          </div>
+        </div>
+
+        <div class="viewer-wrapper">
+          <model-viewer
+            id="lab-model-viewer"
+            src="assets/lab_ulsa.glb"
+            alt="Modelo arquitectónico 3D del Laboratorio de Cibernética Electrónica ULSA"
+            camera-controls
+            touch-action="pan-y"
+            shadow-intensity="0.8"
+            exposure="1.05"
+            interaction-prompt="none"
+            camera-orbit="35deg 58deg 11m"
+            camera-target="20.20m 1.30m -64.92m"
+            min-camera-orbit="auto 15deg 4m"
+            max-camera-orbit="auto 88deg 22m"
+          >
+            <button class="hotspot hotspot-ok" slot="hotspot-1" data-zone="NODO-RACK" data-position="20.20m 1.55m -62.30m" data-normal="0m 1m 0m">
+              <span class="hotspot-label">NODO-RACK</span>
+            </button>
+            <button class="hotspot hotspot-ok" slot="hotspot-2" data-zone="NODO-FILA-IZQ" data-position="17.65m 1.25m -64.90m" data-normal="0m 1m 0m">
+              <span class="hotspot-label">FILA-IZQ</span>
+            </button>
+            <button class="hotspot hotspot-ok" slot="hotspot-3" data-zone="NODO-ISLA-CEN" data-position="20.20m 1.25m -64.90m" data-normal="0m 1m 0m">
+              <span class="hotspot-label">ISLA-CEN</span>
+            </button>
+            <button class="hotspot hotspot-ok" slot="hotspot-4" data-zone="NODO-FILA-DER" data-position="22.75m 1.25m -64.90m" data-normal="0m 1m 0m">
+              <span class="hotspot-label">FILA-DER</span>
+            </button>
+            <button class="hotspot hotspot-ok" slot="hotspot-5" data-zone="NODO-DOCENTE" data-position="20.20m 1.35m -67.15m" data-normal="0m 1m 0m">
+              <span class="hotspot-label">DOCENTE</span>
+            </button>
+          </model-viewer>
+          <div id="viewer-loading" class="viewer-loading">Cargando modelo 3D local (lab_ulsa.glb)...</div>
+        </div>
+
+        <div id="zone-pills" class="zone-pills" role="group" aria-label="Selector rápido de zonas"></div>
+      </section>
+
+      <section class="panel charts-panel" aria-label="Gráficas históricas">
+        <div class="panel-header">
+          <div>
+            <h2>Series Históricas — <span id="chart-zone-label">Todas las zonas</span></h2>
+            <p class="panel-desc">Lecturas válidas persistidas en PostgreSQL (anomalías excluidas).</p>
+          </div>
+        </div>
+        <div class="charts-stack">
+          <div class="chart-box">
+            <h3>Temperatura (°C) y Humedad Relativa (%)</h3>
+            <canvas id="chart-ambiente"></canvas>
+          </div>
+          <div class="chart-box">
+            <h3>Consumo Eléctrico (W) y Ocupación (personas)</h3>
+            <canvas id="chart-energia"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fila 3: Alertas + Telemetria de PCs -->
+      <section class="panel alerts-panel" aria-label="Tabla de alertas">
+        <div class="panel-header">
+          <div>
+            <h2>Alertas de Umbral (RF-05)</h2>
+            <p class="panel-desc">Eventos activos e históricos con trazabilidad auditable.</p>
+          </div>
+          <div class="panel-controls">
+            <select id="select-estado-alerta" aria-label="Filtrar estado de alertas">
+              <option value="">Todas</option>
+              <option value="activa" selected>Solo activas</option>
+              <option value="atendida">Atendidas</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Zona</th>
+                <th>Variable</th>
+                <th>Valor</th>
+                <th>Umbral</th>
+                <th>Sev.</th>
+                <th>Estado</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="alerts-tbody">
+              <tr><td colspan="8" class="empty-cell">Cargando alertas...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel pcs-panel" aria-label="Telemetría de equipos">
+        <div class="panel-header">
+          <div>
+            <h2>Telemetría de Estaciones (RF-07)</h2>
+            <p class="panel-desc">Estado, CPU, RAM y uptime (sin cálculo de Watts por PC).</p>
+          </div>
+          <span id="pcs-summary-badge" class="summary-badge">-- / 25 activas</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Equipo</th>
+                <th>Zona</th>
+                <th>Estado</th>
+                <th>CPU %</th>
+                <th>RAM %</th>
+                <th>Uptime</th>
+                <th>Origen</th>
+              </tr>
+            </thead>
+            <tbody id="pcs-tbody">
+              <tr><td colspan="7" class="empty-cell">Cargando equipos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
