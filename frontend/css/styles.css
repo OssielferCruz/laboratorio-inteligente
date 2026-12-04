@@ -25,6 +25,10 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   background-color: var(--bg);

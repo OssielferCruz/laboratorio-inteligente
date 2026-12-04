@@ -120,6 +120,7 @@ function enterApp() {
   document.getElementById("app-shell").hidden = false;
   document.getElementById("user-badge").textContent = `${state.username} (${state.rol})`;
   document.getElementById("admin-controls").hidden = state.rol !== "admin";
+  window.scrollTo({ top: 0, behavior: "instant" });
 
   refreshAll();
   if (state.refreshTimer) clearInterval(state.refreshTimer);

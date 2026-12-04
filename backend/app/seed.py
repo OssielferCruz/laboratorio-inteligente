@@ -10,8 +10,9 @@ from app.models import Alerta, LecturaLaboratorio, TelemetriaEquipo, Usuario, Zo
 from app.rules import NICARAGUA_TZ, es_horario_operativo
 from app.security import hash_password
 
-# Coordenadas 3D calibradas al bounding box real de lab_ulsa.glb:
-# BBox min=[16.55, 0.0, -68.24], max=[23.86, 3.0, -61.61], center=[20.20, 1.50, -64.92]
+# Coordenadas 3D calibradas a los nodos reales de lab_ulsa.glb:
+# Frente (Pizarras/Docente): x~16.7..18.0 | Posterior (Rack2): x~23.31
+# Puerta y Fila Izquierda (+Z): z~-62.43 | Isla Central: z~-64.92 | Fila Derecha (-Z): z~-67.42
 ZONAS_INICIALES = [
     {
         "id": "NODO-RACK",
@@ -19,20 +20,20 @@ ZONAS_INICIALES = [
         "tipo_zona": "infraestructura_critica",
         "descripcion": "Rack posterior con switches y servidores (carga base 300 W 24/7, +2.5 C).",
         "coords_3d_json": {
-            "position": "20.20m 1.55m -62.30m",
+            "position": "23.31m 1.55m -64.39m",
             "normal": "0m 1m 0m",
-            "orbit": "0deg 65deg 9m",
+            "orbit": "-65deg 50deg 8.5m",
         },
     },
     {
         "id": "NODO-FILA-IZQ",
         "nombre": "Fila Lateral Izquierda",
         "tipo_zona": "estaciones_estudiantes",
-        "descripcion": "6 puestos junto a ventanales izquierdos con ganancia solar vespertina (13:00-17:00).",
+        "descripcion": "6 puestos junto a ventanales izquierdos y puerta de acceso (carga solar 13:00-17:00).",
         "coords_3d_json": {
-            "position": "17.65m 1.25m -64.90m",
+            "position": "21.30m 1.35m -62.43m",
             "normal": "0m 1m 0m",
-            "orbit": "-35deg 65deg 9m",
+            "orbit": "55deg 56deg 9.5m",
         },
     },
     {
@@ -41,9 +42,9 @@ ZONAS_INICIALES = [
         "tipo_zona": "estaciones_estudiantes",
         "descripcion": "12 puestos en isla central doble con alta densidad termica.",
         "coords_3d_json": {
-            "position": "20.20m 1.25m -64.90m",
+            "position": "21.10m 1.35m -64.92m",
             "normal": "0m 1m 0m",
-            "orbit": "0deg 55deg 8.5m",
+            "orbit": "85deg 52deg 9.5m",
         },
     },
     {
@@ -52,9 +53,9 @@ ZONAS_INICIALES = [
         "tipo_zona": "estaciones_estudiantes",
         "descripcion": "6 puestos junto a ventanales derechos con ganancia solar vespertina (13:00-17:00).",
         "coords_3d_json": {
-            "position": "22.75m 1.25m -64.90m",
+            "position": "21.30m 1.35m -67.42m",
             "normal": "0m 1m 0m",
-            "orbit": "35deg 65deg 9m",
+            "orbit": "115deg 56deg 9.5m",
         },
     },
     {
@@ -63,9 +64,9 @@ ZONAS_INICIALES = [
         "tipo_zona": "docente",
         "descripcion": "Puesto frontal del docente (PC-DOCENTE con agente real psutil) y proyector de techo.",
         "coords_3d_json": {
-            "position": "20.20m 1.35m -67.15m",
+            "position": "17.95m 1.35m -65.00m",
             "normal": "0m 1m 0m",
-            "orbit": "180deg 65deg 9m",
+            "orbit": "75deg 58deg 8.5m",
         },
     },
 ]

@@ -18,6 +18,7 @@ export class Twin3DController {
 
     this.viewer.addEventListener("load", () => {
       if (this.loadingEl) this.loadingEl.classList.add("hidden");
+      this._fixSketchUpMaterials();
     });
 
     this.viewer.addEventListener("error", () => {
@@ -37,6 +38,25 @@ export class Twin3DController {
     });
   }
 
+  _fixSketchUpMaterials() {
+    // Corrige Z-fighting de exportacion SketchUp:
+    // Los 96 materiales opacos vienen con doubleSided=true y alphaMode=MASK sobre caras
+    // frontales/traseras coplanares (gabinetes de PC y mesas). Activar front-face culling
+    // (doubleSided=false) y OPAQUE elimina las rayas diagonales sin modificar el .glb.
+    const model = this.viewer?.model;
+    if (!model || !model.materials) return;
+    for (const mat of model.materials) {
+      try {
+        if (mat.getAlphaMode() !== "BLEND") {
+          mat.setAlphaMode("OPAQUE");
+          mat.setDoubleSided(false);
+        }
+      } catch {
+        // Ignorar materiales no compatibles
+      }
+    }
+  }
+
   updateZones(zonas) {
     this.zonasMeta.clear();
     zonas.forEach((z) => this.zonasMeta.set(z.id, z));
@@ -51,6 +71,13 @@ export class Twin3DController {
 
         if (z.coords_3d_json && z.coords_3d_json.position) {
           btn.dataset.position = z.coords_3d_json.position;
+          if (typeof this.viewer.updateHotspot === "function") {
+            this.viewer.updateHotspot({
+              name: btn.slot,
+              position: z.coords_3d_json.position,
+              normal: z.coords_3d_json.normal || "0m 1m 0m",
+            });
+          }
         }
         if (z.coords_3d_json && z.coords_3d_json.normal) {
           btn.dataset.normal = z.coords_3d_json.normal;
@@ -81,7 +108,7 @@ export class Twin3DController {
       if (meta && meta.coords_3d_json && meta.coords_3d_json.orbit) {
         this.viewer.cameraOrbit = meta.coords_3d_json.orbit;
       } else if (!this.selectedZone) {
-        this.viewer.cameraOrbit = "35deg 58deg 11m";
+        this.viewer.cameraOrbit = "-45deg 46deg 11.2m";
       }
     }
 
