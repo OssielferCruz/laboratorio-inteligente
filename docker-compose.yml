@@ -1,0 +1,67 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ulsa_lab_db
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-lab_ulsa_db}
+      POSTGRES_USER: ${POSTGRES_USER:-lab_ulsa_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-UlsaLab2026!PgSecure}
+      TZ: ${TZ:-America/Managua}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_ulsa_lab:/var/lib/postgresql/data
+      - ./backend/db/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-lab_ulsa_user} -d ${POSTGRES_DB:-lab_ulsa_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ulsa_lab_api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      TZ: ${TZ:-America/Managua}
+      LOG_DIR: /app/logs
+      BACKUP_DIR: /app/backups
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./logs:/app/logs
+      - ./backups:/app/backups
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  web:
+    image: nginx:1.27-alpine
+    container_name: ulsa_lab_web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata_ulsa_lab:
+    driver: local

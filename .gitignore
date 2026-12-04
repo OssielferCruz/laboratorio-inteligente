@@ -1,0 +1,31 @@
+# Entorno y secretos (NUNCA versionar .env real)
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs y respaldos locales
+logs/*.log
+logs/*.log.*
+backups/*.sql
+backups/*.dump
+
+# Sistema operativo e IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Evitar duplicado del modelo 3D en raiz (la copia oficial vive en frontend/assets/lab_ulsa.glb)
+/lab_ulsa.glb
+/Indicaciones.txt
+/01_Informe_Tecnico_Monitoreo_Laboratorio_ULSA.pdf
