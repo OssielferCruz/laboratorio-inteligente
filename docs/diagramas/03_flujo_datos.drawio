@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-04T15:35:00.000Z" agent="Antigravity-Drawio-Architect" version="24.7.17" type="device">
+  <diagram id="diag_03_flujo" name="03 - Flujo de Datos Extremo a Extremo">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="box_2" value="&lt;b&gt;Flujo de Datos de Extremo a Extremo — Validación en 2 Niveles (RF-02), Alertas (RF-05) y Gemelo Digital 3D&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#0B3D6B;strokeColor=#0B3D6B;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=15;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1240" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_3" value="&lt;b&gt;1. Captura&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;Simulador Python (60 s)&lt;br/&gt;+ Agente Real PC (psutil)&lt;br/&gt;JSON UTF-8 + X-API-Key" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EDE9FE;strokeColor=#5B21B6;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="225" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_4" value="&lt;b&gt;2. Validación (RF-02)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;FastAPI / Pydantic v2&lt;br/&gt;• Nivel 1: JSON, ISO-8601, unidad, nulos&lt;br/&gt;• Nivel 2: Rango físico plausible" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="325" y="110" width="255" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_5" value="&lt;b&gt;3. Persistencia (RF-03)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;PostgreSQL 16&lt;br/&gt;• lecturas_laboratorio&lt;br/&gt;• telemetria_equipos" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E6F4F1;strokeColor=#0F766E;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="640" y="110" width="225" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_6" value="&lt;b&gt;4. Evaluación de Umbrales&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;• Temp: 18.0–28.0 °C | Hum: 40–70 %&lt;br/&gt;• Ocupación: &amp;gt;0 fuera L–V 07–21h / S 08–17h&lt;br/&gt;• Consumo: &amp;gt;4,500 W (2 lect.) / &amp;gt;500 W noc." style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="925" y="102" width="355" height="156" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_7" value="&lt;b&gt;Gestión de Anomalías (RF-02)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;• Rechazo HTTP 422 (formato/nulo/unidad/fecha)&lt;br/&gt;• O persistido con es_anomalia = TRUE (rango físico)&lt;br/&gt;• Evento auditado en logs/sistema.log" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="275" y="385" width="355" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_8" value="&lt;b&gt;5a. Motor de Alertas (RF-05)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;• Registro en tabla alertas&lt;br/&gt;• Severidad (media / alta)&lt;br/&gt;• Cambio visual pin 3D a ROJO pulsante" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="685" y="385" width="265" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_9" value="&lt;b&gt;5b. Dashboard + Gemelo 3D&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;• Visor &amp;lt;model-viewer&amp;gt; (5 pines)&lt;br/&gt;• Gráficas Chart.js + KPIs&lt;br/&gt;• Exportación CSV (RF-04 / RF-06 / RF-08)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E6EEF6;strokeColor=#0B3D6B;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="385" width="270" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_10" value="POST + API Key" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#334155;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=none;startFill=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_3" target="box_4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_11" value="Válido" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#0F766E;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=none;startFill=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_4" target="box_5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_12" value="Lectura persistida" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#334155;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=none;startFill=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_5" target="box_6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_13" value="Dato inválido / corrupto" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#B91C1C;dashed=1;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=none;startFill=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_4" target="box_7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_14" value="Supera umbral" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#B91C1C;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=none;startFill=0;exitX=0.25;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_6" target="box_8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1014" y="315"/>
+              <mxPoint x="818" y="315"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_15" value="Estado normal" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#0B3D6B;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=none;startFill=0;exitX=0.62;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_6" target="box_9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_16" value="Pin rojo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#B91C1C;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=none;startFill=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_8" target="box_9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

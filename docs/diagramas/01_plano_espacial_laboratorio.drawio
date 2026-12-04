@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-04T15:35:00.000Z" agent="Antigravity-Drawio-Architect" version="24.7.17" type="device">
+  <diagram id="diag_01_plano" name="01 - Plano Espacial Laboratorio ULSA">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1220" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="box_2" value="&lt;b&gt;Plano de Zonificación y Disposición Espacial de Sensores — Laboratorio de Cibernética Electrónica (ULSA)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#0B3D6B;strokeColor=#0B3D6B;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=15;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1140" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_3" value="&lt;b&gt;Ventanales Izquierdos&lt;/b&gt;&lt;br/&gt;Carga solar vespertina&lt;br/&gt;(13:00–17:00)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="20" y="260" width="120" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_4" value="&lt;b&gt;Ventanales Derechos&lt;/b&gt;&lt;br/&gt;Carga solar vespertina&lt;br/&gt;(13:00–17:00)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="260" width="120" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="grp_5" value="Perímetro del Laboratorio — Frente: Pizarras Frontales  |  Horario: L–V 07:00–21:00 · S 08:00–17:00" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=34;swimlaneFillColor=#F1F5F9;fillColor=#334155;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#FFFFFF;horizontal=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="160" y="85" width="900" height="665" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_6" value="&lt;b&gt;Acceso / Puerta&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_5">
+          <mxGeometry x="20" y="48" width="140" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_7" value="&lt;b&gt;2x VL53L1X (ToF)&lt;/b&gt;&lt;br/&gt;Conteo direccional puerta" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EDE9FE;strokeColor=#5B21B6;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_5">
+          <mxGeometry x="175" y="44" width="175" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_8" value="&lt;b&gt;Pizarras Frontales&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_5">
+          <mxGeometry x="375" y="48" width="320" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="grp_10" value="NODO-DOCENTE (Puesto Frontal)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=28;swimlaneFillColor=#E6EEF6;fillColor=#0B3D6B;strokeColor=#0B3D6B;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#FFFFFF;horizontal=1;collapsible=0;" vertex="1" parent="grp_5">
+          <mxGeometry x="365" y="104" width="340" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_11" value="&lt;b&gt;PC-DOCENTE (Agente Real psutil)&lt;/b&gt; + Proyector de techo (250 W)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_10">
+          <mxGeometry x="12" y="36" width="316" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="grp_12" value="NODO-FILA-IZQ (6 PCs)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=28;swimlaneFillColor=#E6F4F1;fillColor=#0F766E;strokeColor=#0F766E;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#FFFFFF;horizontal=1;collapsible=0;" vertex="1" parent="grp_5">
+          <mxGeometry x="20" y="214" width="195" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_13" value="PC-IZQ-01" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_12">
+          <mxGeometry x="18" y="38" width="159" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_14" value="PC-IZQ-02" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_12">
+          <mxGeometry x="18" y="86" width="159" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_15" value="PC-IZQ-03" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_12">
+          <mxGeometry x="18" y="134" width="159" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_16" value="PC-IZQ-04" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_12">
+          <mxGeometry x="18" y="182" width="159" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_17" value="PC-IZQ-05" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_12">
+          <mxGeometry x="18" y="230" width="159" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_18" value="PC-IZQ-06" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_12">
+          <mxGeometry x="18" y="278" width="159" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_19" value="&lt;b&gt;SHT31-D #2&lt;/b&gt;&lt;br/&gt;Temp/HR" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E6F4F1;strokeColor=#0F766E;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_5">
+          <mxGeometry x="228" y="345" width="88" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="grp_20" value="NODO-ISLA-CEN (Isla Doble — 12 PCs)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=28;swimlaneFillColor=#F1F5F9;fillColor=#334155;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#FFFFFF;horizontal=1;collapsible=0;" vertex="1" parent="grp_5">
+          <mxGeometry x="330" y="214" width="280" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_21" value="PC-CEN-01" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_20">
+          <mxGeometry x="14" y="38" width="118" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_22" value="PC-CEN-07" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_20">
+          <mxGeometry x="148" y="38" width="118" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_23" value="PC-CEN-02" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_20">
+          <mxGeometry x="14" y="86" width="118" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_24" value="PC-CEN-08" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_20">
+          <mxGeometry x="148" y="86" width="118" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_25" value="PC-CEN-03" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_20">
+          <mxGeometry x="14" y="134" width="118" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_26" value="PC-CEN-09" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_20">
+          <mxGeometry x="148" y="134" width="118" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_27" value="PC-CEN-04" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_20">
+          <mxGeometry x="14" y="182" width="118" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_28" value="PC-CEN-10" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_20">
+          <mxGeometry x="148" y="182" width="118" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_29" value="PC-CEN-05" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_20">
+          <mxGeometry x="14" y="230" width="118" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_30" value="PC-CEN-11" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_20">
+          <mxGeometry x="148" y="230" width="118" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_31" value="PC-CEN-06" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_20">
+          <mxGeometry x="14" y="278" width="118" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_32" value="PC-CEN-12" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_20">
+          <mxGeometry x="148" y="278" width="118" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_33" value="&lt;b&gt;HLK-LD2410C&lt;/b&gt;&lt;br/&gt;Radar mmWave&lt;br/&gt;(Techo central)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EDE9FE;strokeColor=#5B21B6;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_5">
+          <mxGeometry x="624" y="250" width="96" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_34" value="&lt;b&gt;SHT31-D #3&lt;/b&gt;&lt;br/&gt;Temp/HR" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E6F4F1;strokeColor=#0F766E;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_5">
+          <mxGeometry x="624" y="345" width="96" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="grp_35" value="NODO-FILA-DER (6 PCs)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=28;swimlaneFillColor=#E6F4F1;fillColor=#0F766E;strokeColor=#0F766E;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#FFFFFF;horizontal=1;collapsible=0;" vertex="1" parent="grp_5">
+          <mxGeometry x="734" y="214" width="146" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_36" value="PC-DER-01" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_35">
+          <mxGeometry x="12" y="38" width="122" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_37" value="PC-DER-02" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_35">
+          <mxGeometry x="12" y="86" width="122" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_38" value="PC-DER-03" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_35">
+          <mxGeometry x="12" y="134" width="122" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_39" value="PC-DER-04" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_35">
+          <mxGeometry x="12" y="182" width="122" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_40" value="PC-DER-05" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_35">
+          <mxGeometry x="12" y="230" width="122" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_41" value="PC-DER-06" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_35">
+          <mxGeometry x="12" y="278" width="122" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_42" value="&lt;b&gt;Subtablero Eléctrico&lt;/b&gt;&lt;br/&gt;ESP32 + RS485 Modbus RTU&lt;br/&gt;(Circuitos TI, Rack, Luz, A/C)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_5">
+          <mxGeometry x="20" y="572" width="230" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="grp_43" value="NODO-RACK (Crítico 24/7)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=26;swimlaneFillColor=#FEE2E2;fillColor=#B91C1C;strokeColor=#B91C1C;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#FFFFFF;horizontal=1;collapsible=0;" vertex="1" parent="grp_5">
+          <mxGeometry x="330" y="572" width="280" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_44" value="Rack de Red y Servidores (+2.5 °C · 300 W 24/7)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_43">
+          <mxGeometry x="10" y="32" width="260" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_45" value="&lt;b&gt;SHT31-D #1&lt;/b&gt;&lt;br/&gt;Temp/HR Rack" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=10;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_5">
+          <mxGeometry x="624" y="580" width="110" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="grp_46" value="Simbología de Sensores y Zonas de Referencia" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=26;swimlaneFillColor=#E6EEF6;fillColor=#0B3D6B;strokeColor=#0B3D6B;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#FFFFFF;horizontal=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="768" width="1140" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_47" value="&lt;b&gt;3x Sensirion SHT31-D (I2C)&lt;/b&gt;&lt;br/&gt;Temperatura y Humedad" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E6F4F1;strokeColor=#0F766E;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_46">
+          <mxGeometry x="20" y="34" width="255" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_48" value="&lt;b&gt;2x VL53L1X + HLK-LD2410C&lt;/b&gt;&lt;br/&gt;Conteo puerta + Presencia mmWave" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EDE9FE;strokeColor=#5B21B6;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_46">
+          <mxGeometry x="295" y="34" width="265" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_49" value="&lt;b&gt;ESP32 + RS485 Modbus RTU&lt;/b&gt;&lt;br/&gt;Medición eléctrica en subtablero" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_46">
+          <mxGeometry x="580" y="34" width="265" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_50" value="&lt;b&gt;NODO-RACK Crítico 24/7&lt;/b&gt;&lt;br/&gt;Monitoreo térmico prioritario" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_46">
+          <mxGeometry x="865" y="34" width="255" height="46" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

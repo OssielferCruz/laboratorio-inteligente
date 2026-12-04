@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-04T15:35:00.000Z" agent="Antigravity-Drawio-Architect" version="24.7.17" type="device">
+  <diagram id="diag_02_arquitectura" name="02 - Arquitectura por Capas (6 Capas)">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="840" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="box_2" value="&lt;b&gt;Arquitectura Modular de 6 Capas — Sistema Inteligente de Monitoreo del Laboratorio (ULSA)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#0B3D6B;strokeColor=#0B3D6B;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=15;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1220" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="grp_3" value="CAPA 5 — APLICACIÓN Y VISUALIZACIÓN (Frontend Offline — Nginx)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;swimlaneFillColor=#E6EEF6;fillColor=#0B3D6B;strokeColor=#0B3D6B;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#FFFFFF;horizontal=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="88" width="860" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_4" value="&lt;b&gt;Gemelo Digital 3D&lt;/b&gt;&lt;br/&gt;&amp;lt;model-viewer&amp;gt; local + lab_ulsa.glb&lt;br/&gt;5 hotspots interactivos" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_3">
+          <mxGeometry x="20" y="40" width="262" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_5" value="&lt;b&gt;Dashboard Analítico&lt;/b&gt;&lt;br/&gt;Chart.js local (Cero CDNs)&lt;br/&gt;KPIs, máx/mín, promedio y tendencia" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_3">
+          <mxGeometry x="299" y="40" width="262" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_6" value="&lt;b&gt;Alertas y Reportes&lt;/b&gt;&lt;br/&gt;Atención auditable de alertas&lt;br/&gt;Filtros de fecha + Exportación CSV" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_3">
+          <mxGeometry x="578" y="40" width="262" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="grp_7" value="CAPA 4 — PERSISTENCIA Y GESTIÓN DE DATOS (PostgreSQL 16 en Docker)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;swimlaneFillColor=#E6F4F1;fillColor=#0F766E;strokeColor=#0F766E;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#FFFFFF;horizontal=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="234" width="860" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_8" value="&lt;b&gt;PostgreSQL 16 (ACID)&lt;/b&gt;&lt;br/&gt;Integridad referencial e índices&lt;br/&gt;Volumen persistente Docker" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_7">
+          <mxGeometry x="20" y="40" width="262" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_9" value="&lt;b&gt;Separación de Series&lt;/b&gt;&lt;br/&gt;lecturas_laboratorio (60 s)&lt;br/&gt;vs. telemetria_equipos (PCs)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_7">
+          <mxGeometry x="299" y="40" width="262" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_10" value="&lt;b&gt;Tablas de Gestión&lt;/b&gt;&lt;br/&gt;zonas_puestos · alertas&lt;br/&gt;usuarios · bitacora_respaldos" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_7">
+          <mxGeometry x="578" y="40" width="262" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="grp_11" value="CAPA 3 — PROCESAMIENTO Y REGLAS DE NEGOCIO (FastAPI · Python 3.11+)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;swimlaneFillColor=#F1F5F9;fillColor=#334155;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#FFFFFF;horizontal=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="380" width="860" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_12" value="&lt;b&gt;API REST FastAPI&lt;/b&gt;&lt;br/&gt;Arquitectura modular por routers&lt;br/&gt;Auto-seed reproducible (7 días)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_11">
+          <mxGeometry x="20" y="40" width="262" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_13" value="&lt;b&gt;Validación 2 Niveles (RF-02)&lt;/b&gt;&lt;br/&gt;Pydantic v2 (HTTP 422)&lt;br/&gt;Rango físico (es_anomalia = TRUE)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_11">
+          <mxGeometry x="299" y="40" width="262" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_14" value="&lt;b&gt;Motor de Alertas y Logs&lt;/b&gt;&lt;br/&gt;Reglas RF-05 (Temp/HR/Ocup/W)&lt;br/&gt;Rotación diaria logs/sistema.log" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_11">
+          <mxGeometry x="578" y="40" width="262" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="grp_15" value="CAPA 2 — CONECTIVIDAD E INTEROPERABILIDAD" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;swimlaneFillColor=#FEF3C7;fillColor=#B45309;strokeColor=#B45309;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#FFFFFF;horizontal=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="526" width="860" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_16" value="&lt;b&gt;Protocolo HTTP/REST&lt;/b&gt;&lt;br/&gt;Contratos JSON UTF-8&lt;br/&gt;Marcas de tiempo ISO-8601" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_15">
+          <mxGeometry x="20" y="40" width="262" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_17" value="&lt;b&gt;OpenAPI / Swagger&lt;/b&gt;&lt;br/&gt;Documentación interactiva /docs&lt;br/&gt;Compatible con nodos ESP32" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_15">
+          <mxGeometry x="299" y="40" width="262" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_18" value="&lt;b&gt;Autenticación de Canal&lt;/b&gt;&lt;br/&gt;Header X-API-Key (Ingesta)&lt;br/&gt;Tokens Bearer JWT (Cliente Web)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_15">
+          <mxGeometry x="578" y="40" width="262" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="grp_19" value="CAPA 1 — CAPTURA (Prototipo Simulado + Agente PC + Hardware de Referencia)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=30;swimlaneFillColor=#EDE9FE;fillColor=#5B21B6;strokeColor=#5B21B6;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#FFFFFF;horizontal=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="672" width="860" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_20" value="&lt;b&gt;Simulador Python&lt;/b&gt;&lt;br/&gt;Histórico 7 días + vivo cada 60 s&lt;br/&gt;Correlación física + 4 incidentes" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_19">
+          <mxGeometry x="20" y="40" width="262" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_21" value="&lt;b&gt;Agente Real PC (psutil)&lt;/b&gt;&lt;br/&gt;Estado, CPU %, RAM %, Uptime&lt;br/&gt;Sin cálculo de Watts por PC" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_19">
+          <mxGeometry x="299" y="40" width="262" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_22" value="&lt;b&gt;Hardware de Referencia&lt;/b&gt;&lt;br/&gt;Nodos ESP32 (SHT31, VL53L1X,&lt;br/&gt;HLK-LD2410C, RS485 Modbus)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_19">
+          <mxGeometry x="578" y="40" width="262" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#334155;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=classic;startFill=1;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="grp_7" target="grp_3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#334155;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=classic;startFill=1;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="grp_11" target="grp_7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_25" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#334155;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=classic;startFill=1;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="grp_15" target="grp_11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#334155;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=classic;startFill=1;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="grp_19" target="grp_15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="grp_27" value="CAPA 6 — SEGURIDAD TRANSVERSAL Y DESPLIEGUE" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=34;swimlaneFillColor=#FEE2E2;fillColor=#B91C1C;strokeColor=#B91C1C;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#FFFFFF;horizontal=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="960" y="88" width="300" height="702" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_28" value="&lt;b&gt;Control de Acceso RBAC&lt;/b&gt;&lt;br/&gt;Roles admin y mantenimiento (HTTP 403)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_27">
+          <mxGeometry x="18" y="46" width="264" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_29" value="&lt;b&gt;Autenticación Segura&lt;/b&gt;&lt;br/&gt;JWT (60 min) + contraseñas bcrypt" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_27">
+          <mxGeometry x="18" y="137" width="264" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_30" value="&lt;b&gt;Protección de Ingesta&lt;/b&gt;&lt;br/&gt;X-API-Key + secretos fuera de Git (.env)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_27">
+          <mxGeometry x="18" y="228" width="264" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_31" value="&lt;b&gt;Logs y Manejo de Errores&lt;/b&gt;&lt;br/&gt;logs/sistema.log + HTTP 503 controlado" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_27">
+          <mxGeometry x="18" y="319" width="264" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_32" value="&lt;b&gt;Respaldos Automatizados&lt;/b&gt;&lt;br/&gt;scripts/backup.sh (pg_dump) y restore.sh" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_27">
+          <mxGeometry x="18" y="410" width="264" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_33" value="&lt;b&gt;Privacidad por Diseño&lt;/b&gt;&lt;br/&gt;Cero cámaras · Sin datos personales" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_27">
+          <mxGeometry x="18" y="501" width="264" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_34" value="&lt;b&gt;Despliegue Reproducible&lt;/b&gt;&lt;br/&gt;Docker Compose (up --build) 100 % offline" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_27">
+          <mxGeometry x="18" y="592" width="264" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_35" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#B91C1C;dashed=1;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=none;startFill=0;exitX=0.0;exitY=0.084;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="grp_27" target="grp_3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_36" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#B91C1C;dashed=1;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=none;startFill=0;exitX=0.0;exitY=0.292;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="grp_27" target="grp_7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_37" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#B91C1C;dashed=1;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=none;startFill=0;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="grp_27" target="grp_11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_38" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#B91C1C;dashed=1;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=none;startFill=0;exitX=0.0;exitY=0.708;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="grp_27" target="grp_15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_39" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#B91C1C;dashed=1;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=none;startFill=0;exitX=0.0;exitY=0.916;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="grp_27" target="grp_19">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

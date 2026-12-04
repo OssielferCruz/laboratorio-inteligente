@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-04T15:35:00.000Z" agent="Antigravity-Drawio-Architect" version="24.7.17" type="device">
+  <diagram id="diag_05_hardware" name="05 - Bloques Hardware de Referencia ESP32">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="box_2" value="&lt;b&gt;Arquitectura Física de Hardware de Referencia — Nodos Especializados ESP32 (Despliegue Futuro)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#0B3D6B;strokeColor=#0B3D6B;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=15;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1200" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_3" value="&lt;b&gt;Red Wi-Fi Local ULSA → API FastAPI (HTTP/REST + JSON + Header X-API-Key)&lt;/b&gt;&lt;br/&gt;Mismo contrato JSON que el simulador Python (listo para migración física sin cambios en el backend)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E6EEF6;strokeColor=#0B3D6B;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="240" y="92" width="800" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="grp_4" value="NODO AMBIENTAL (x3 — Rack y Laterales)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=32;swimlaneFillColor=#E6F4F1;fillColor=#0F766E;strokeColor=#0F766E;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#FFFFFF;horizontal=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="225" width="370" height="385" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_5" value="&lt;b&gt;ESP32 DevKit V1&lt;/b&gt;&lt;br/&gt;Wi-Fi nativo · Fuente externa 5 V regulada" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_4">
+          <mxGeometry x="20" y="48" width="330" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_6" value="&lt;b&gt;Bus I2C&lt;/b&gt;&lt;br/&gt;GPIO 21 (SDA) / GPIO 22 (SCL)&lt;br/&gt;Resistencias pull-up 4.7 kΩ" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_4">
+          <mxGeometry x="20" y="156" width="330" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_7" value="&lt;b&gt;Sensirion SHT31-D&lt;/b&gt;&lt;br/&gt;Temp (±0.2 °C) y HR (±2 %)&lt;br/&gt;Alimentación 3.3 V estable" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_4">
+          <mxGeometry x="20" y="268" width="330" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="grp_8" value="NODO OCUPACIÓN (x1 — Puerta y Techo)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=32;swimlaneFillColor=#EDE9FE;fillColor=#5B21B6;strokeColor=#5B21B6;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#FFFFFF;horizontal=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="455" y="225" width="370" height="385" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_9" value="&lt;b&gt;ESP32 DevKit V1&lt;/b&gt;&lt;br/&gt;Wi-Fi nativo · Fuente externa 5 V regulada" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_8">
+          <mxGeometry x="20" y="48" width="330" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_10" value="&lt;b&gt;Bus I2C + 2x XSHUT (GPIO 18 / 19)&lt;/b&gt;&lt;br/&gt;Reasignación I2C (0x30 / 0x31)&lt;br/&gt;+ UART2 (GPIO 16 / 17 a 256 kbps)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_8">
+          <mxGeometry x="20" y="156" width="330" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_11" value="&lt;b&gt;2x VL53L1X (ToF Puerta)&lt;/b&gt;&lt;br/&gt;Conteo direccional entrada/salida&lt;br/&gt;+ &lt;b&gt;Radar HLK-LD2410C (24 GHz Techo)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_8">
+          <mxGeometry x="20" y="268" width="330" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="grp_12" value="NODO ELÉCTRICO (x1 — Subtablero)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=32;swimlaneFillColor=#FEF3C7;fillColor=#B45309;strokeColor=#B45309;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#FFFFFF;horizontal=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="870" y="225" width="370" height="385" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_13" value="&lt;b&gt;ESP32 DevKit V1&lt;/b&gt;&lt;br/&gt;Ubicado junto al subtablero de breakers" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_12">
+          <mxGeometry x="20" y="48" width="330" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_14" value="&lt;b&gt;UART2 (GPIO 16 / 17) → RS485-TTL&lt;/b&gt;&lt;br/&gt;Transceptor XY-485 (auto-flujo)&lt;br/&gt;o MAX485 (DE/RE en GPIO 4)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_12">
+          <mxGeometry x="20" y="156" width="330" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_15" value="&lt;b&gt;Bus Modbus RTU (A+/B-, 120 Ω)&lt;/b&gt;&lt;br/&gt;Medidores SDM120 / PZEM-004T v3&lt;br/&gt;Pinzas no invasivas + fusibles 120 V AC" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="grp_12">
+          <mxGeometry x="20" y="268" width="330" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#0F766E;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=classic;startFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_5" target="box_6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#0F766E;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=classic;startFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_6" target="box_7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#5B21B6;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=classic;startFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_9" target="box_10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#5B21B6;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=classic;startFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_10" target="box_11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#B45309;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=classic;startFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_13" target="box_14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#B45309;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=classic;startFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_14" target="box_15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_22" value="Wi-Fi / JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#0F766E;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=none;startFill=0;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.15;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="grp_4" target="box_3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_23" value="Wi-Fi / JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#5B21B6;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=none;startFill=0;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="grp_8" target="box_3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_24" value="Wi-Fi / JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;strokeWidth=2;strokeColor=#B45309;dashed=0;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;startArrow=none;startFill=0;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.85;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="grp_12" target="box_3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="box_25" value="&lt;i&gt;Nota técnica: Este diagrama representa la arquitectura lógica de bloques de hardware futuro. Los esquemáticos eléctricos detallados pin a pin (Anexo A) se elaboran formalmente en EasyEDA.&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=2;dashed=0;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="640" width="1200" height="46" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
