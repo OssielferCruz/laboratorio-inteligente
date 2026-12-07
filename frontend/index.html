@@ -30,9 +30,6 @@
         <p id="login-error" class="form-error" role="alert" hidden></p>
         <button type="submit" class="btn btn-primary btn-full">Iniciar sesión</button>
       </form>
-      <div class="login-footer">
-        <small>Acceso protegido mediante JWT y control de roles (RBAC).</small>
-      </div>
     </div>
   </section>
 
@@ -48,15 +45,23 @@
       </div>
 
       <div class="topbar-actions">
-        <span id="sync-status" class="status-pill status-ok" aria-live="polite">Conectado</span>
+        <span id="sync-status" class="status-pill" role="status">Actualizando…</span>
+        <button id="btn-refresh" type="button" class="btn btn-outline btn-sm">Actualizar</button>
         <span id="user-badge" class="user-badge"></span>
-        <a href="/docs" target="_blank" rel="noopener" class="btn btn-outline btn-sm">API /docs</a>
         <button id="btn-logout" type="button" class="btn btn-outline btn-sm">Salir</button>
       </div>
     </header>
 
-    <!-- Barra de filtros y acciones -->
-    <section class="toolbar" aria-label="Controles de consulta y acciones">
+    <nav class="section-nav" aria-label="Secciones del tablero">
+      <a href="#resumen" aria-current="page">Resumen</a>
+      <a href="#alertas">Alertas <span id="nav-alert-count" class="nav-count" hidden></span></a>
+      <a href="#historico">Histórico y reportes</a>
+      <a href="#equipos">Equipos</a>
+      <a href="#administracion" id="admin-nav" hidden>Administración</a>
+    </nav>
+
+    <!-- Filtro compartido por las vistas operativas -->
+    <section class="toolbar" id="zone-toolbar" aria-label="Filtro de zona">
       <div class="toolbar-group">
         <label for="select-zona">Zona:</label>
         <select id="select-zona">
@@ -68,167 +73,250 @@
           <option value="NODO-DOCENTE">NODO-DOCENTE — Puesto Docente</option>
         </select>
 
-        <label for="select-periodo">Periodo:</label>
-        <select id="select-periodo">
-          <option value="24">Últimas 24 horas</option>
-          <option value="168" selected>Últimos 7 días</option>
-        </select>
-
-        <label for="input-fecha-inicio">Desde:</label>
-        <input id="input-fecha-inicio" type="datetime-local" />
-
-        <label for="input-fecha-fin">Hasta:</label>
-        <input id="input-fecha-fin" type="datetime-local" />
-
-        <button id="btn-aplicar-filtros" type="button" class="btn btn-secondary btn-sm">Filtrar</button>
-        <button id="btn-exportar-csv" type="button" class="btn btn-primary btn-sm">Exportar CSV</button>
-      </div>
-
-      <div id="admin-controls" class="toolbar-group admin-only" hidden>
-        <button id="btn-inyectar-demo" type="button" class="btn btn-danger btn-sm">Inyectar Demo en Vivo</button>
-        <button id="btn-respaldo" type="button" class="btn btn-outline btn-sm">Respaldo pg_dump</button>
       </div>
     </section>
 
     <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden></div>
 
     <main class="dashboard-grid">
-      <!-- Fila 1: KPIs -->
-      <section class="kpi-row" aria-label="Indicadores principales">
-        <article class="kpi-card" id="kpi-temperatura">
-          <div class="kpi-header">
-            <span class="kpi-label">Temperatura Ambiente</span>
-            <span class="kpi-trend" data-field="tendencia">—</span>
+      <div id="resumen" class="dashboard-view" data-view>
+        <div class="view-heading">
+          <div>
+            <h2>Resumen del laboratorio</h2>
+            <p id="latest-reading-label" class="panel-desc">Última lectura disponible</p>
           </div>
-          <div class="kpi-value" data-field="actual">-- °C</div>
-          <div class="kpi-meta">
-            <span>Prom: <strong data-field="promedio">--</strong></span>
-            <span>Mín/Máx: <strong data-field="minmax">--</strong></span>
-          </div>
-          <div class="kpi-limit">Umbral normal: 18.0 – 28.0 °C</div>
-        </article>
+          <a id="overview-alert-count" href="#alertas" class="summary-badge">Consultando alertas…</a>
+        </div>
+        <section class="kpi-row" aria-label="Indicadores principales">
+          <article class="kpi-card" id="kpi-temperatura">
+            <div class="kpi-header">
+              <span class="kpi-label">Temperatura Ambiente</span>
+              <span class="kpi-trend" data-field="tendencia">—</span>
+            </div>
+            <div class="kpi-value" data-field="actual">-- °C</div>
+            <div class="kpi-meta">
+              <span>Prom: <strong data-field="promedio">--</strong></span>
+              <span>Mín/Máx: <strong data-field="minmax">--</strong></span>
+            </div>
+            <div class="kpi-limit">Umbral normal: 18.0 – 28.0 °C</div>
+          </article>
 
-        <article class="kpi-card" id="kpi-humedad">
-          <div class="kpi-header">
-            <span class="kpi-label">Humedad Relativa</span>
-            <span class="kpi-trend" data-field="tendencia">—</span>
-          </div>
-          <div class="kpi-value" data-field="actual">-- %</div>
-          <div class="kpi-meta">
-            <span>Prom: <strong data-field="promedio">--</strong></span>
-            <span>Mín/Máx: <strong data-field="minmax">--</strong></span>
-          </div>
-          <div class="kpi-limit">Umbral normal: 40.0 – 70.0 %</div>
-        </article>
+          <article class="kpi-card" id="kpi-humedad">
+            <div class="kpi-header">
+              <span class="kpi-label">Humedad Relativa</span>
+              <span class="kpi-trend" data-field="tendencia">—</span>
+            </div>
+            <div class="kpi-value" data-field="actual">-- %</div>
+            <div class="kpi-meta">
+              <span>Prom: <strong data-field="promedio">--</strong></span>
+              <span>Mín/Máx: <strong data-field="minmax">--</strong></span>
+            </div>
+            <div class="kpi-limit">Umbral normal: 40.0 – 70.0 %</div>
+          </article>
 
-        <article class="kpi-card" id="kpi-ocupacion">
-          <div class="kpi-header">
-            <span class="kpi-label">Ocupación del Aula</span>
-            <span class="kpi-trend" data-field="tendencia">—</span>
-          </div>
-          <div class="kpi-value" data-field="actual">-- personas</div>
-          <div class="kpi-meta">
-            <span>Prom: <strong data-field="promedio">--</strong></span>
-            <span>Mín/Máx: <strong data-field="minmax">--</strong></span>
-          </div>
-          <div class="kpi-limit">Horario: L–V 07–21h · S 08–17h</div>
-        </article>
+          <article class="kpi-card" id="kpi-ocupacion">
+            <div class="kpi-header">
+              <span class="kpi-label">Ocupación del Aula</span>
+              <span class="kpi-trend" data-field="tendencia">—</span>
+            </div>
+            <div class="kpi-value" data-field="actual">-- personas</div>
+            <div class="kpi-meta">
+              <span>Prom: <strong data-field="promedio">--</strong></span>
+              <span>Mín/Máx: <strong data-field="minmax">--</strong></span>
+            </div>
+            <div class="kpi-limit">Horario: L–V 07–21h · S 08–17h</div>
+          </article>
 
-        <article class="kpi-card" id="kpi-consumo_w">
-          <div class="kpi-header">
-            <span class="kpi-label">Consumo Eléctrico (TI + Luz)</span>
-            <span class="kpi-trend" data-field="tendencia">—</span>
-          </div>
-          <div class="kpi-value" data-field="actual">-- W</div>
-          <div class="kpi-meta">
-            <span>Energía: <strong data-field="kwh">-- kWh</strong></span>
-            <span>Mín/Máx: <strong data-field="minmax">--</strong></span>
-          </div>
-          <div class="kpi-limit">Umbral: &gt;4,500 W diurno · &gt;500 W nocturno</div>
-        </article>
-      </section>
+          <article class="kpi-card" id="kpi-consumo_w">
+            <div class="kpi-header">
+              <span class="kpi-label">Consumo Eléctrico (TI + Luz)</span>
+              <span class="kpi-trend" data-field="tendencia">—</span>
+            </div>
+            <div class="kpi-value" data-field="actual">-- W</div>
+            <div class="kpi-meta">
+              <span>Prom: <strong data-field="promedio">--</strong></span>
+              <span>Energía estimada: <strong data-field="kwh">--</strong></span>
+              <span>Mín/Máx: <strong data-field="minmax">--</strong></span>
+            </div>
+            <div class="kpi-limit">Umbral: &gt;4,500 W diurno · &gt;500 W nocturno</div>
+          </article>
+        </section>
 
-      <!-- Fila 2: Gemelo Digital 3D + Graficas -->
-      <section class="panel twin-panel" aria-label="Gemelo Digital 3D del Laboratorio">
+        <p id="kpi-period-label" class="panel-desc">Estadísticas del período seleccionado en Histórico y reportes.</p>
+        <section class="panel twin-panel" aria-label="Gemelo Digital 3D del Laboratorio">
+          <div class="panel-header">
+            <div>
+              <h2>Gemelo Digital 3D</h2>
+              <p class="panel-desc">Selecciona un pin para ver los indicadores de esa zona y filtrar el histórico, las alertas y los equipos.</p>
+            </div>
+            <div class="legend-inline">
+              <span class="legend-dot dot-ok"></span> Normal
+              <span class="legend-dot dot-alert"></span> Alerta activa
+            </div>
+          </div>
+
+          <div class="viewer-wrapper">
+            <model-viewer
+              id="lab-model-viewer"
+              src="assets/lab_ulsa.glb"
+              alt="Modelo arquitectónico 3D del Laboratorio de Cibernética Electrónica ULSA"
+              camera-controls
+              touch-action="pan-y"
+              shadow-intensity="0.4"
+              exposure="1.0"
+              interaction-prompt="none"
+              camera-orbit="-45deg 46deg 11.2m"
+              camera-target="20.20m 1.15m -64.92m"
+              min-camera-orbit="auto 15deg 4m"
+              max-camera-orbit="auto 88deg 22m"
+            >
+              <button class="hotspot hotspot-ok" slot="hotspot-1" data-zone="NODO-RACK" data-position="23.31m 1.55m -64.39m" data-normal="0m 1m 0m">
+                <span class="hotspot-label">NODO-RACK</span>
+              </button>
+              <button class="hotspot hotspot-ok" slot="hotspot-2" data-zone="NODO-FILA-IZQ" data-position="21.30m 1.35m -62.43m" data-normal="0m 1m 0m">
+                <span class="hotspot-label">FILA-IZQ</span>
+              </button>
+              <button class="hotspot hotspot-ok" slot="hotspot-3" data-zone="NODO-ISLA-CEN" data-position="21.10m 1.35m -64.92m" data-normal="0m 1m 0m">
+                <span class="hotspot-label">ISLA-CEN</span>
+              </button>
+              <button class="hotspot hotspot-ok" slot="hotspot-4" data-zone="NODO-FILA-DER" data-position="21.30m 1.35m -67.42m" data-normal="0m 1m 0m">
+                <span class="hotspot-label">FILA-DER</span>
+              </button>
+              <button class="hotspot hotspot-ok" slot="hotspot-5" data-zone="NODO-DOCENTE" data-position="17.95m 1.35m -65.00m" data-normal="0m 1m 0m">
+                <span class="hotspot-label">DOCENTE</span>
+              </button>
+            </model-viewer>
+            <div id="viewer-loading" class="viewer-loading">Cargando modelo 3D…</div>
+          </div>
+
+          <div id="zone-pills" class="zone-pills" role="group" aria-label="Selector rápido de zonas"></div>
+          <div class="toolbar-group" aria-label="Consultar la zona seleccionada">
+            <a href="#historico" class="btn btn-outline btn-sm">Consultar histórico</a>
+            <a href="#equipos" class="btn btn-outline btn-sm">Ver equipos de la zona</a>
+          </div>
+        </section>
+
+      </div>
+
+      <section id="historico" data-view hidden class="panel charts-panel" aria-label="Histórico y reportes">
         <div class="panel-header">
           <div>
-            <h2>Gemelo Digital 3D (lab_ulsa.glb)</h2>
-            <p class="panel-desc">Haz clic en cualquier pin de zona para filtrar gráficas, alertas y PCs.</p>
+            <h2>Histórico y reportes</h2>
+            <p id="history-range" class="panel-desc" aria-live="polite">Consultando período…</p>
           </div>
-          <div class="legend-inline">
-            <span class="legend-dot dot-ok"></span> Normal
-            <span class="legend-dot dot-alert"></span> Alerta activa
+          <button id="btn-exportar-csv" type="button" class="btn btn-primary btn-sm" disabled>Descargar CSV</button>
+        </div>
+        <form id="history-filters" class="toolbar-group" aria-label="Filtros del histórico">
+          <label for="select-periodo">Período</label>
+          <select id="select-periodo">
+            <option value="24">Últimas 24 horas</option>
+            <option value="168" selected>Últimos 7 días</option>
+            <option value="custom">Rango personalizado</option>
+          </select>
+          <label for="select-variable">Variable</label>
+          <select id="select-variable">
+            <option value="">Todas</option>
+            <option value="temperatura">Temperatura (°C)</option>
+            <option value="humedad">Humedad (%)</option>
+            <option value="consumo_w">Consumo (W)</option>
+            <option value="ocupacion">Ocupación (personas)</option>
+          </select>
+          <div id="custom-dates" class="toolbar-group" hidden>
+            <label for="input-fecha-inicio">Desde</label>
+            <input id="input-fecha-inicio" type="datetime-local" disabled />
+            <label for="input-fecha-fin">Hasta</label>
+            <input id="input-fecha-fin" type="datetime-local" disabled />
+            <button type="submit" class="btn btn-secondary btn-sm">Aplicar fechas</button>
+          </div>
+        </form>
+        <details class="filter-panel">
+          <summary>Filtrar por valor</summary>
+          <form id="history-values" class="toolbar-group">
+            <label for="history-min">Mínimo</label>
+            <input id="history-min" type="number" step="any" disabled />
+            <label for="history-max">Máximo</label>
+            <input id="history-max" type="number" step="any" disabled />
+            <button type="submit" id="btn-apply-values" class="btn btn-secondary btn-sm" disabled>Aplicar valores</button>
+            <button type="button" id="btn-clear-values" class="btn btn-outline btn-sm" disabled>Quitar límite</button>
+          </form>
+          <p id="values-status" class="panel-desc" role="status">Elige una variable para filtrar sus valores.</p>
+        </details>
+        <p id="history-error" class="form-error" role="alert" hidden></p>
+        <div class="history-switcher" role="group" aria-label="Vista del histórico">
+          <button id="btn-history-charts" type="button" class="btn btn-outline btn-sm" aria-pressed="true" aria-controls="history-charts">Gráficas</button>
+          <button id="btn-history-table" type="button" class="btn btn-outline btn-sm" aria-pressed="false" aria-controls="history-table">Tabla de lecturas</button>
+        </div>
+        <div id="history-charts">
+          <p id="history-empty" class="empty-cell" hidden>Sin lecturas válidas para los filtros elegidos.</p>
+          <div class="charts-stack">
+            <div id="chart-box-ambiente" class="chart-box" hidden>
+              <canvas id="chart-ambiente" role="img" aria-label="Histórico de temperatura y humedad"></canvas>
+            </div>
+            <div id="chart-box-energia" class="chart-box" hidden>
+              <canvas id="chart-energia" role="img" aria-label="Histórico de consumo y ocupación"></canvas>
+            </div>
           </div>
         </div>
-
-        <div class="viewer-wrapper">
-          <model-viewer
-            id="lab-model-viewer"
-            src="assets/lab_ulsa.glb"
-            alt="Modelo arquitectónico 3D del Laboratorio de Cibernética Electrónica ULSA"
-            camera-controls
-            touch-action="pan-y"
-            shadow-intensity="0.4"
-            exposure="1.0"
-            interaction-prompt="none"
-            camera-orbit="-45deg 46deg 11.2m"
-            camera-target="20.20m 1.15m -64.92m"
-            min-camera-orbit="auto 15deg 4m"
-            max-camera-orbit="auto 88deg 22m"
-          >
-            <button class="hotspot hotspot-ok" slot="hotspot-1" data-zone="NODO-RACK" data-position="23.31m 1.55m -64.39m" data-normal="0m 1m 0m">
-              <span class="hotspot-label">NODO-RACK</span>
-            </button>
-            <button class="hotspot hotspot-ok" slot="hotspot-2" data-zone="NODO-FILA-IZQ" data-position="21.30m 1.35m -62.43m" data-normal="0m 1m 0m">
-              <span class="hotspot-label">FILA-IZQ</span>
-            </button>
-            <button class="hotspot hotspot-ok" slot="hotspot-3" data-zone="NODO-ISLA-CEN" data-position="21.10m 1.35m -64.92m" data-normal="0m 1m 0m">
-              <span class="hotspot-label">ISLA-CEN</span>
-            </button>
-            <button class="hotspot hotspot-ok" slot="hotspot-4" data-zone="NODO-FILA-DER" data-position="21.30m 1.35m -67.42m" data-normal="0m 1m 0m">
-              <span class="hotspot-label">FILA-DER</span>
-            </button>
-            <button class="hotspot hotspot-ok" slot="hotspot-5" data-zone="NODO-DOCENTE" data-position="17.95m 1.35m -65.00m" data-normal="0m 1m 0m">
-              <span class="hotspot-label">DOCENTE</span>
-            </button>
-          </model-viewer>
-          <div id="viewer-loading" class="viewer-loading">Cargando modelo 3D local (lab_ulsa.glb)...</div>
+        <div id="history-table" class="history-table-view" hidden>
+          <div class="table-tools">
+            <p id="history-table-status" class="panel-desc" role="status"></p>
+            <div class="toolbar-group">
+              <label for="history-order">Orden</label>
+              <select id="history-order">
+                <option value="recientes">Más recientes</option>
+                <option value="antiguas">Más antiguas</option>
+                <option value="valor_asc" disabled>Menor valor</option>
+                <option value="valor_desc" disabled>Mayor valor</option>
+              </select>
+              <label for="history-size">Filas por página</label>
+              <select id="history-size"><option>10</option><option selected>20</option><option>50</option></select>
+            </div>
+          </div>
+          <div id="history-table-wrap" class="table-wrap" tabindex="0" role="region" aria-label="Lecturas históricas por fecha" hidden>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col" id="history-date-heading" aria-sort="descending">Fecha y hora</th>
+                  <th scope="col">Zona</th>
+                  <th scope="col">Variable</th>
+                  <th scope="col" id="history-value-heading" class="reading-value">Valor</th>
+                  <th scope="col">Detalle</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body"></tbody>
+            </table>
+          </div>
+          <nav id="history-pagination" class="history-pagination" aria-label="Páginas de lecturas" hidden>
+            <button id="btn-history-prev" type="button" class="btn btn-outline btn-sm" disabled>Anterior</button>
+            <button id="btn-history-next" type="button" class="btn btn-outline btn-sm" disabled>Siguiente</button>
+          </nav>
+          <button id="btn-history-retry" type="button" class="btn btn-outline btn-sm" hidden>Volver a cargar</button>
         </div>
-
-        <div id="zone-pills" class="zone-pills" role="group" aria-label="Selector rápido de zonas"></div>
       </section>
 
-      <section class="panel charts-panel" aria-label="Gráficas históricas">
+      <section id="alertas" data-view hidden class="panel alerts-panel" aria-label="Tabla de alertas">
         <div class="panel-header">
           <div>
-            <h2>Series Históricas — <span id="chart-zone-label">Todas las zonas</span></h2>
-            <p class="panel-desc">Lecturas válidas persistidas en PostgreSQL (anomalías excluidas).</p>
-          </div>
-        </div>
-        <div class="charts-stack">
-          <div class="chart-box">
-            <h3>Temperatura (°C) y Humedad Relativa (%)</h3>
-            <canvas id="chart-ambiente"></canvas>
-          </div>
-          <div class="chart-box">
-            <h3>Consumo Eléctrico (W) y Ocupación (personas)</h3>
-            <canvas id="chart-energia"></canvas>
-          </div>
-        </div>
-      </section>
-
-      <!-- Fila 3: Alertas + Telemetria de PCs -->
-      <section class="panel alerts-panel" aria-label="Tabla de alertas">
-        <div class="panel-header">
-          <div>
-            <h2>Alertas de Umbral (RF-05)</h2>
-            <p class="panel-desc">Eventos activos e históricos con trazabilidad auditable.</p>
+            <h2>Alertas</h2>
+            <p id="alerts-summary" class="panel-desc" role="status"></p>
           </div>
           <div class="panel-controls">
             <select id="select-estado-alerta" aria-label="Filtrar estado de alertas">
               <option value="">Todas</option>
               <option value="activa" selected>Solo activas</option>
               <option value="atendida">Atendidas</option>
+            </select>
+            <select id="select-severidad-alerta" aria-label="Filtrar severidad">
+              <option value="">Cualquier severidad</option>
+              <option value="alta">Alta</option>
+              <option value="media">Media</option>
+            </select>
+            <select id="select-variable-alerta" aria-label="Filtrar variable de alerta">
+              <option value="">Cualquier variable</option>
+              <option value="temperatura">Temperatura</option>
+              <option value="humedad">Humedad</option>
+              <option value="ocupacion">Ocupación</option>
+              <option value="consumo_w">Consumo</option>
             </select>
           </div>
         </div>
@@ -241,7 +329,7 @@
                 <th>Variable</th>
                 <th>Valor</th>
                 <th>Umbral</th>
-                <th>Sev.</th>
+                <th>Severidad</th>
                 <th>Estado</th>
                 <th>Acción</th>
               </tr>
@@ -253,13 +341,29 @@
         </div>
       </section>
 
-      <section class="panel pcs-panel" aria-label="Telemetría de equipos">
+      <section id="equipos" data-view hidden class="panel pcs-panel" aria-label="Telemetría de equipos">
         <div class="panel-header">
           <div>
-            <h2>Telemetría de Estaciones (RF-07)</h2>
-            <p class="panel-desc">Estado, CPU, RAM y uptime (sin cálculo de Watts por PC).</p>
+            <h2>Equipos</h2>
           </div>
-          <span id="pcs-summary-badge" class="summary-badge">-- / 25 activas</span>
+          <span id="pcs-summary-badge" class="summary-badge" role="status">Consultando equipos…</span>
+        </div>
+        <div class="toolbar-group equipment-filters">
+          <label for="equipment-search">Buscar equipo</label>
+          <input id="equipment-search" type="search" placeholder="Ej. PC-DOCENTE" />
+          <label for="equipment-origin">Origen</label>
+          <select id="equipment-origin"><option value="">Todos</option><option value="real">Real</option><option value="simulado">Simulado</option></select>
+          <label for="equipment-state">Estado</label>
+          <select id="equipment-state">
+            <option value="">Todos</option><option value="encendida">Encendida</option>
+            <option value="apagada">Apagada</option><option value="sin-actualizar">Sin actualizar</option>
+          </select>
+          <label for="equipment-order">Orden</label>
+          <select id="equipment-order">
+            <option value="equipo">Equipo real primero</option>
+            <option value="cpu_pct">Mayor CPU</option><option value="ram_pct">Mayor RAM</option>
+            <option value="marca_tiempo">Última lectura</option>
+          </select>
         </div>
         <div class="table-wrap">
           <table class="data-table">
@@ -270,17 +374,66 @@
                 <th>Estado</th>
                 <th>CPU %</th>
                 <th>RAM %</th>
-                <th>Uptime</th>
+                <th>Tiempo encendida</th>
                 <th>Origen</th>
+                <th>Última lectura</th>
+                <th>Detalle</th>
               </tr>
             </thead>
             <tbody id="pcs-tbody">
-              <tr><td colspan="7" class="empty-cell">Cargando equipos...</td></tr>
+              <tr><td colspan="9" class="empty-cell">Cargando equipos...</td></tr>
             </tbody>
           </table>
         </div>
       </section>
+      <section id="administracion" data-view hidden class="panel admin-panel" aria-label="Administración">
+        <div class="panel-header"><h2>Administración</h2></div>
+        <div class="admin-actions">
+          <article class="demo-card">
+            <h3>Escenarios de demostración</h3>
+            <p class="panel-desc">Ejecuta casos simulados con las reglas reales del prototipo. Las lecturas de prueba quedan registradas en la base local.</p>
+            <label for="demo-case">Caso de prueba</label>
+            <select id="demo-case">
+              <option value="temperatura">Sobretemperatura en el Rack</option>
+              <option value="humedad">Humedad elevada</option>
+              <option value="ocupacion">Presencia fuera de horario</option>
+              <option value="consumo">Consumo eléctrico elevado</option>
+              <option value="invalida">Lectura de sensor imposible</option>
+              <option value="normal">Lectura normal</option>
+            </select>
+            <p id="demo-description" class="panel-desc"></p>
+            <button id="btn-inyectar-demo" type="button" class="btn btn-primary btn-sm">Ejecutar caso simulado</button>
+            <div id="demo-result" class="demo-result" hidden>
+              <p id="demo-result-summary" role="status"></p>
+              <ul id="demo-readings"></ul>
+              <div class="toolbar-group">
+                <button id="btn-demo-alerts" type="button" class="btn btn-outline btn-sm" hidden>Ver alerta generada</button>
+                <button id="btn-demo-history" type="button" class="btn btn-outline btn-sm">Consultar histórico</button>
+              </div>
+            </div>
+          </article>
+          <article>
+            <h3>Respaldo de la base de datos</h3>
+            <p class="panel-desc">Guarda una copia SQL en el servidor.</p>
+            <button id="btn-respaldo" type="button" class="btn btn-outline btn-sm">Crear respaldo</button>
+            <ul id="backup-history" class="backup-history" aria-label="Respaldos recientes"></ul>
+          </article>
+          <article>
+            <h3>Documentación técnica</h3>
+            <p class="panel-desc">Consulta los contratos de integración de la API.</p>
+            <a href="/docs" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Abrir documentación</a>
+          </article>
+        </div>
+      </section>
     </main>
+    <dialog id="record-detail" class="record-detail" aria-labelledby="detail-title">
+      <div class="panel-header">
+        <h2 id="detail-title">Detalle</h2>
+        <form method="dialog"><button type="submit" class="btn btn-outline btn-sm">Cerrar</button></form>
+      </div>
+      <dl id="detail-fields"></dl>
+      <div id="detail-actions" class="toolbar-group"></div>
+    </dialog>
   </div>
 
   <script type="module" src="js/app.js"></script>

@@ -1,142 +1,94 @@
-/**
- * Modulo de graficas historicas con Chart.js local (CERO CDNs).
- */
+const SERIES = {
+  temperatura: { label: "Temperatura (°C)", unit: "°C", color: "#dc2626" },
+  humedad: { label: "Humedad (%)", unit: "%", color: "#1d4ed8" },
+  consumo_w: { label: "Consumo (W)", unit: "W", color: "#b45309" },
+  ocupacion: { label: "Ocupación (personas)", unit: "Personas", color: "#15803d" },
+};
+
+const dateLabel = new Intl.DateTimeFormat("es-NI", {
+  day: "2-digit",
+  month: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+});
+
 export class ChartsController {
   constructor() {
-    this.chartAmbiente = null;
-    this.chartEnergia = null;
+    this.charts = new Map();
   }
 
-  _formatLabel(isoString) {
-    const d = new Date(isoString);
-    return d.toLocaleString("es-NI", {
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    });
-  }
+  render(history, filters) {
+    const groups = {
+      ambiente: ["temperatura", "humedad"],
+      energia: ["consumo_w", "ocupacion"],
+    };
+    let hasData = false;
+    for (const [group, variables] of Object.entries(groups)) {
+      const selected = variables.filter((variable) =>
+        (!filters.variable || filters.variable === variable) && history.series[variable]?.length
+      );
+      document.getElementById(`chart-box-${group}`).hidden = !selected.length;
+      const previous = this.charts.get(group);
+      if (!selected.length) {
+        previous?.destroy();
+        this.charts.delete(group);
+        continue;
+      }
+      hasData = true;
 
-  _aggregateSeries(lecturas, variable) {
-    const buckets = new Map();
-    for (const r of lecturas) {
-      if (r.variable !== variable || r.valor === null || r.es_anomalia) continue;
-      // Agrupar por minuto ISO para combinar zonas limpiamente cuando no hay filtro de zona
-      const key = r.marca_tiempo.slice(0, 16);
-      if (!buckets.has(key)) buckets.set(key, []);
-      buckets.get(key).push(Number(r.valor));
-    }
-
-    const keys = Array.from(buckets.keys()).sort();
-    const isSum = variable === "consumo_w" || variable === "ocupacion";
-    return keys.map((k) => {
-      const arr = buckets.get(k);
-      const val = isSum
-        ? arr.reduce((a, b) => a + b, 0)
-        : arr.reduce((a, b) => a + b, 0) / arr.length;
-      return { x: this._formatLabel(k), y: Number(val.toFixed(2)) };
-    });
-  }
-
-  render(lecturas) {
-    if (typeof window.Chart === "undefined") return;
-
-    const tempPts = this._aggregateSeries(lecturas, "temperatura");
-    const humPts = this._aggregateSeries(lecturas, "humedad");
-    const consPts = this._aggregateSeries(lecturas, "consumo_w");
-    const ocupPts = this._aggregateSeries(lecturas, "ocupacion");
-
-    const labelsAmb = tempPts.length >= humPts.length ? tempPts.map((p) => p.x) : humPts.map((p) => p.x);
-    const labelsEne = consPts.length >= ocupPts.length ? consPts.map((p) => p.x) : ocupPts.map((p) => p.x);
-
-    const ctxAmb = document.getElementById("chart-ambiente");
-    if (ctxAmb) {
-      if (this.chartAmbiente) this.chartAmbiente.destroy();
-      this.chartAmbiente = new window.Chart(ctxAmb, {
-        type: "line",
-        data: {
-          labels: labelsAmb,
-          datasets: [
-            {
-              label: "Temperatura (°C)",
-              data: tempPts.map((p) => p.y),
-              borderColor: "#dc2626",
-              backgroundColor: "rgba(220, 38, 38, 0.10)",
-              borderWidth: 2,
-              pointRadius: 1.5,
-              tension: 0.25,
-              yAxisID: "yTemp",
-            },
-            {
-              label: "Humedad (%)",
-              data: humPts.map((p) => p.y),
-              borderColor: "#1d4ed8",
-              backgroundColor: "rgba(29, 78, 216, 0.08)",
-              borderWidth: 2,
-              pointRadius: 1.5,
-              tension: 0.25,
-              yAxisID: "yHum",
-            },
-          ],
+      const datasets = selected.map((variable) => ({
+        label: SERIES[variable].label,
+        borderColor: SERIES[variable].color,
+        backgroundColor: SERIES[variable].color,
+        borderWidth: 2,
+        pointRadius: history.series[variable].length < 100 ? 2 : 0,
+        spanGaps: 30 * 60000,
+        yAxisID: variable,
+        data: history.series[variable].map(({ fecha, valor }) => ({
+          x: Date.parse(fecha),
+          y: valor,
+        })),
+      }));
+      const scales = {
+        x: {
+          type: "linear",
+          min: Date.parse(filters.fecha_inicio),
+          max: Date.parse(filters.fecha_fin),
+          ticks: { maxTicksLimit: 6, callback: (value) => dateLabel.format(value) },
         },
+      };
+      selected.forEach((variable, index) => {
+        scales[variable] = {
+          type: "linear",
+          position: index === 0 ? "left" : "right",
+          title: { display: true, text: SERIES[variable].unit },
+          grid: { drawOnChartArea: index === 0 },
+        };
+      });
+      if (previous) {
+        previous.data.datasets = datasets;
+        previous.options.scales = scales;
+        previous.update("none");
+        continue;
+      }
+      const chart = new window.Chart(document.getElementById(`chart-${group}`), {
+        type: "line",
+        data: { datasets },
         options: {
+          parsing: false,
+          animation: false,
           responsive: true,
           maintainAspectRatio: false,
-          interaction: { mode: "index", intersect: false },
-          plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } } },
-          scales: {
-            x: { ticks: { maxTicksLimit: 7, font: { size: 10 } } },
-            yTemp: { type: "linear", position: "left", title: { display: true, text: "°C" } },
-            yHum: { type: "linear", position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "%" } },
+          interaction: { mode: "nearest", axis: "x", intersect: false },
+          plugins: {
+            tooltip: { callbacks: { title: ([point]) => dateLabel.format(point.parsed.x) } },
           },
+          scales,
         },
       });
+      this.charts.set(group, chart);
     }
-
-    const ctxEne = document.getElementById("chart-energia");
-    if (ctxEne) {
-      if (this.chartEnergia) this.chartEnergia.destroy();
-      this.chartEnergia = new window.Chart(ctxEne, {
-        type: "line",
-        data: {
-          labels: labelsEne,
-          datasets: [
-            {
-              label: "Consumo (W)",
-              data: consPts.map((p) => p.y),
-              borderColor: "#b45309",
-              backgroundColor: "rgba(180, 83, 9, 0.12)",
-              fill: true,
-              borderWidth: 2,
-              pointRadius: 1.5,
-              tension: 0.2,
-              yAxisID: "yW",
-            },
-            {
-              label: "Ocupación (personas)",
-              data: ocupPts.map((p) => p.y),
-              borderColor: "#15803d",
-              backgroundColor: "rgba(21, 128, 61, 0.10)",
-              borderWidth: 2,
-              pointRadius: 1.5,
-              tension: 0.2,
-              yAxisID: "yOcup",
-            },
-          ],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: "index", intersect: false },
-          plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } } },
-          scales: {
-            x: { ticks: { maxTicksLimit: 7, font: { size: 10 } } },
-            yW: { type: "linear", position: "left", title: { display: true, text: "Watts" } },
-            yOcup: { type: "linear", position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "Personas" } },
-          },
-        },
-      });
-    }
+    document.getElementById("history-empty").hidden = hasData;
   }
 }

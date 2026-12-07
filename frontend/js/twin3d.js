@@ -9,6 +9,7 @@ export class Twin3DController {
     this.onZoneSelect = onZoneSelect;
     this.selectedZone = "";
     this.zonasMeta = new Map();
+    this.zoneButtons = new Map();
 
     this._initEvents();
   }
@@ -23,7 +24,7 @@ export class Twin3DController {
 
     this.viewer.addEventListener("error", () => {
       if (this.loadingEl) {
-        this.loadingEl.textContent = "No se pudo cargar lab_ulsa.glb. Use las píldoras de zona inferiores.";
+        this.loadingEl.textContent = "No se pudo cargar el modelo 3D. Usa el selector de zonas.";
       }
     });
 
@@ -89,6 +90,7 @@ export class Twin3DController {
         const temp = z.variables?.temperatura?.ultimo_valor;
         const hum = z.variables?.humedad?.ultimo_valor;
         btn.title = `${z.nombre} | Temp: ${temp ?? "--"} °C | Hum: ${hum ?? "--"} % | Alertas: ${z.alertas_activas}`;
+        btn.setAttribute("aria-label", `${z.nombre}. Alertas activas: ${z.alertas_activas}`);
       });
     }
 
@@ -101,7 +103,9 @@ export class Twin3DController {
     if (this.viewer) {
       const hotspots = this.viewer.querySelectorAll(".hotspot");
       hotspots.forEach((btn) => {
-        btn.classList.toggle("hotspot-selected", btn.dataset.zone === this.selectedZone);
+        const selected = btn.dataset.zone === this.selectedZone;
+        btn.classList.toggle("hotspot-selected", selected);
+        btn.setAttribute("aria-pressed", selected);
       });
 
       const meta = this.zonasMeta.get(this.selectedZone);
@@ -114,38 +118,41 @@ export class Twin3DController {
 
     if (this.pillsEl) {
       this.pillsEl.querySelectorAll(".zone-pill").forEach((pill) => {
-        pill.classList.toggle("active", (pill.dataset.zone || "") === this.selectedZone);
+        const selected = pill.dataset.zone === this.selectedZone;
+        pill.classList.toggle("active", selected);
+        pill.setAttribute("aria-pressed", selected);
       });
     }
   }
 
   _renderZonePills(zonas) {
     if (!this.pillsEl) return;
-    this.pillsEl.innerHTML = "";
-
-    const allBtn = document.createElement("button");
-    allBtn.type = "button";
-    allBtn.className = `zone-pill ${this.selectedZone === "" ? "active" : ""}`;
-    allBtn.dataset.zone = "";
-    allBtn.textContent = "Todas las zonas";
-    allBtn.addEventListener("click", () => {
-      this.setSelectedZone("");
-      if (this.onZoneSelect) this.onZoneSelect("");
-    });
-    this.pillsEl.appendChild(allBtn);
-
-    zonas.forEach((z) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `zone-pill ${z.en_alerta ? "pill-alert" : ""} ${this.selectedZone === z.id ? "active" : ""}`;
-      btn.dataset.zone = z.id;
-      btn.textContent = z.en_alerta ? `${z.id} (${z.alertas_activas})` : z.id;
-      btn.addEventListener("click", () => {
-        const next = this.selectedZone === z.id ? "" : z.id;
-        this.setSelectedZone(next);
-        if (this.onZoneSelect) this.onZoneSelect(next);
-      });
-      this.pillsEl.appendChild(btn);
-    });
+    const options = [{ id: "", nombre: "Todas las zonas" }, ...zonas];
+    const activeIds = new Set(options.map((zone) => zone.id));
+    for (const [id, button] of this.zoneButtons) {
+      if (activeIds.has(id)) continue;
+      button.remove();
+      this.zoneButtons.delete(id);
+    }
+    for (const zone of options) {
+      let button = this.zoneButtons.get(zone.id);
+      if (!button) {
+        button = document.createElement("button");
+        button.type = "button";
+        button.className = "zone-pill";
+        button.dataset.zone = zone.id;
+        button.addEventListener("click", () => {
+          const next = this.selectedZone === zone.id ? "" : zone.id;
+          this.onZoneSelect?.(next);
+        });
+        this.zoneButtons.set(zone.id, button);
+        this.pillsEl.append(button);
+      }
+      const selected = zone.id === this.selectedZone;
+      button.classList.toggle("active", selected);
+      button.classList.toggle("pill-alert", Boolean(zone.en_alerta));
+      button.setAttribute("aria-pressed", selected);
+      button.textContent = zone.en_alerta ? `${zone.nombre} (${zone.alertas_activas})` : zone.nombre;
+    }
   }
 }

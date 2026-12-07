@@ -1,8 +1,9 @@
 import os
 import subprocess
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
@@ -10,11 +11,56 @@ from sqlalchemy.orm import Session
 from app.config import logger, settings
 from app.database import get_db
 from app.models import BitacoraRespaldo, LecturaLaboratorio, Usuario
-from app.rules import evaluar_y_crear_alerta, validar_rango_fisico
-from app.schemas import RespaldoResponse
+from app.rules import NICARAGUA_TZ, es_horario_operativo, evaluar_y_crear_alerta, validar_rango_fisico
+from app.schemas import UNIDAD_POR_VARIABLE, RespaldoResponse
 from app.security import require_roles
 
 router = APIRouter(prefix="/api/v1/admin", tags=["Administracion (Solo Admin)"])
+
+
+@router.post("/escenarios-demo/{caso}")
+def ejecutar_escenario(
+    caso: Literal["temperatura", "humedad", "ocupacion", "consumo", "invalida", "normal"],
+    user: Usuario = Depends(require_roles("admin")),
+    db: Session = Depends(get_db),
+) -> dict:
+    ahora = datetime.now(timezone.utc)
+    fuera_de_horario = ahora
+    if es_horario_operativo(ahora):
+        fuera_de_horario = ahora.astimezone(NICARAGUA_TZ).replace(
+            hour=0, minute=30, second=0, microsecond=0,
+        )
+    casos = {
+        "temperatura": [("NODO-RACK", "temperatura", 30.8, ahora)],
+        "humedad": [("NODO-FILA-IZQ", "humedad", 78, ahora)],
+        "ocupacion": [("NODO-ISLA-CEN", "ocupacion", 3, fuera_de_horario)],
+        "consumo": [
+            ("NODO-RACK", "consumo_w", 200, ahora - timedelta(seconds=2)),
+            ("NODO-RACK", "consumo_w", 4950, ahora - timedelta(seconds=1)),
+            ("NODO-RACK", "consumo_w", 5050, ahora),
+        ] if es_horario_operativo(ahora) else [("NODO-RACK", "consumo_w", 800, ahora)],
+        "invalida": [("NODO-FILA-IZQ", "humedad", 150, ahora)],
+        "normal": [("NODO-RACK", "temperatura", 23.4, ahora)],
+    }
+    resultados = []
+    for zona, variable, valor, fecha in casos[caso]:
+        anomala, motivo = validar_rango_fisico(variable, valor)
+        lectura = LecturaLaboratorio(
+            puesto_id=zona, variable=variable, valor=Decimal(str(valor)),
+            unidad=UNIDAD_POR_VARIABLE[variable], marca_tiempo=fecha,
+            es_anomalia=anomala, motivo_anomalia=motivo,
+        )
+        db.add(lectura)
+        db.flush()
+        alerta = evaluar_y_crear_alerta(db, lectura)
+        resultados.append({
+            "lectura_id": lectura.id, "puesto_id": zona, "variable": variable,
+            "valor": valor, "marca_tiempo": fecha, "motivo_anomalia": motivo,
+            "alerta_id": alerta.id if alerta else None,
+        })
+    db.commit()
+    logger.info("ESCENARIO DEMO caso=%s usuario=%s lecturas=%s", caso, user.username, resultados)
+    return {"caso": caso, "lecturas": resultados}
 
 
 @router.post("/inyectar-demo")

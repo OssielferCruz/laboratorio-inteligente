@@ -17,6 +17,8 @@ def listar_alertas(
     zona: Optional[str] = Query(default=None),
     estado: Optional[str] = Query(default=None, description="activa | atendida"),
     severidad: Optional[str] = Query(default=None, description="media | alta"),
+    variable: Optional[str] = Query(default=None),
+    alerta_id: Optional[int] = Query(default=None, ge=1),
     limit: int = Query(default=200, ge=1, le=1000),
     _user: Usuario = Depends(require_roles("admin", "mantenimiento")),
     db: Session = Depends(get_db),
@@ -28,8 +30,12 @@ def listar_alertas(
         q = q.filter(Alerta.estado == estado.strip().lower())
     if severidad:
         q = q.filter(Alerta.severidad == severidad.strip().lower())
+    if variable:
+        q = q.filter(Alerta.variable == variable.strip().lower())
+    if alerta_id is not None:
+        q = q.filter(Alerta.id == alerta_id)
 
-    rows = q.order_by(Alerta.creada_en.desc()).limit(limit).all()
+    rows = q.order_by((Alerta.estado == "activa").desc(), Alerta.creada_en.desc(), Alerta.id.desc()).limit(limit).all()
     return [
         AlertaResponse(
             id=a.id,

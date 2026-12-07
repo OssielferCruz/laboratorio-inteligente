@@ -1,9 +1,11 @@
 import csv
 import io
+from collections import defaultdict
 from datetime import datetime, timedelta, timezone
-from typing import Optional
+from decimal import Decimal
+from typing import Literal, Optional
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from sqlalchemy import func
 from sqlalchemy.orm import Session
@@ -19,6 +21,171 @@ from app.schemas import (
 from app.security import require_roles
 
 router = APIRouter(tags=["Dashboard y Reportes"])
+
+UMBRALES_TENDENCIA = {"temperatura": 0.3, "humedad": 1.0, "ocupacion": 0.5, "consumo_w": 15.0}
+VARIABLES_ACUMULADAS = {"ocupacion", "consumo_w"}
+
+
+def lecturas_validas(db, zona, variable, fecha_inicio, fecha_fin, valor_min=None, valor_max=None):
+    q = db.query(LecturaLaboratorio).filter(LecturaLaboratorio.es_anomalia.is_(False))
+    if zona:
+        q = q.filter(LecturaLaboratorio.puesto_id == zona.strip().upper())
+    if variable:
+        q = q.filter(LecturaLaboratorio.variable == variable.strip().lower())
+    if fecha_inicio:
+        q = q.filter(LecturaLaboratorio.marca_tiempo >= fecha_inicio)
+    if fecha_fin:
+        q = q.filter(LecturaLaboratorio.marca_tiempo <= fecha_fin)
+    if (valor_min is not None or valor_max is not None) and not variable:
+        raise HTTPException(422, "Selecciona una variable para filtrar por valor.")
+    if valor_min is not None and valor_max is not None and valor_min > valor_max:
+        raise HTTPException(422, "El valor mínimo supera al máximo.")
+    if valor_min is not None:
+        q = q.filter(LecturaLaboratorio.valor >= valor_min)
+    if valor_max is not None:
+        q = q.filter(LecturaLaboratorio.valor <= valor_max)
+    return q
+
+
+def calcular_tendencia(valores, variable):
+    if len(valores) >= 4:
+        corte = len(valores) // 3
+        delta = (sum(valores[-corte:]) - sum(valores[:corte])) / corte
+        umbral = UMBRALES_TENDENCIA.get(variable, 0.5)
+        if delta > umbral:
+            return "subiendo"
+        if delta < -umbral:
+            return "bajando"
+    return "estable"
+
+
+def estimar_energia(marcas, valores):
+    kwh = 0.0
+    hay_cobertura = False
+    for anterior, actual, potencia_anterior, potencia_actual in zip(
+        marcas, marcas[1:], valores, valores[1:],
+    ):
+        horas = (actual - anterior).total_seconds() / 3600
+        if 0 < horas <= 0.5:
+            hay_cobertura = True
+            kwh += (potencia_anterior + potencia_actual) / 2 * horas / 1000
+    return round(kwh, 3) if hay_cobertura else None
+
+
+def validar_periodo(fecha_inicio: datetime, fecha_fin: datetime) -> timedelta:
+    if fecha_inicio.utcoffset() is None or fecha_fin.utcoffset() is None:
+        raise HTTPException(422, "Indica la zona horaria de las fechas.")
+    duracion = fecha_fin - fecha_inicio
+    if not timedelta(0) < duracion <= timedelta(days=7):
+        raise HTTPException(422, "Selecciona un intervalo válido de hasta 7 días.")
+    return duracion
+
+
+@router.get("/api/v1/reportes/historico")
+def obtener_historico(
+    fecha_inicio: datetime,
+    fecha_fin: datetime,
+    zona: Optional[str] = Query(default=None),
+    variable: Optional[str] = Query(default=None),
+    valor_min: Optional[Decimal] = Query(default=None, allow_inf_nan=False),
+    valor_max: Optional[Decimal] = Query(default=None, allow_inf_nan=False),
+    _user: Usuario = Depends(require_roles("admin", "mantenimiento")),
+    db: Session = Depends(get_db),
+) -> dict:
+    duracion = validar_periodo(fecha_inicio, fecha_fin)
+
+    minuto = func.date_trunc("minute", LecturaLaboratorio.marca_tiempo)
+    filas = (
+        lecturas_validas(db, zona, variable, fecha_inicio, fecha_fin, valor_min, valor_max)
+        .with_entities(
+            minuto, LecturaLaboratorio.variable, func.avg(LecturaLaboratorio.valor),
+        )
+        .group_by(minuto, LecturaLaboratorio.variable, LecturaLaboratorio.puesto_id)
+        .order_by(minuto)
+        .all()
+    )
+    promedios_por_minuto = defaultdict(lambda: defaultdict(list))
+    for marca, nombre, promedio_zona in filas:
+        if promedio_zona is not None:
+            promedios_por_minuto[nombre][marca].append(float(promedio_zona))
+
+    intervalo = 1 if duracion <= timedelta(hours=6) else 5 if duracion <= timedelta(days=1) else 15
+    series, estadisticas = {}, {}
+    for nombre, minutos in promedios_por_minuto.items():
+        bloques = defaultdict(list)
+        valores = []
+        for marca, zonas in minutos.items():
+            valor = sum(zonas) if nombre in VARIABLES_ACUMULADAS else sum(zonas) / len(zonas)
+            valores.append(valor)
+            bloque = marca.replace(minute=marca.minute - marca.minute % intervalo)
+            bloques[bloque].append(valor)
+        series[nombre] = [
+            {"fecha": max(marca, fecha_inicio), "valor": round(sum(muestras) / len(muestras), 2)}
+            for marca, muestras in bloques.items()
+        ]
+        promedio = sum(valores) / len(valores)
+        estadisticas[nombre] = {
+            "promedio": round(promedio, 2),
+            "minimo": round(min(valores), 2),
+            "maximo": round(max(valores), 2),
+            "tendencia": calcular_tendencia(valores, nombre),
+            "energia_kwh_periodo": estimar_energia(list(minutos), valores) if nombre == "consumo_w" else None,
+        }
+
+    return {"intervalo_minutos": intervalo, "series": series, "estadisticas": estadisticas}
+
+
+@router.get("/api/v1/reportes/historico/lecturas")
+def obtener_lecturas_historicas(
+    fecha_inicio: datetime,
+    fecha_fin: datetime,
+    zona: Optional[str] = Query(default=None),
+    variable: Optional[str] = Query(default=None),
+    pagina: int = Query(default=1, ge=1),
+    por_pagina: int = Query(default=20, ge=10, le=50),
+    orden: Literal["recientes", "antiguas", "valor_asc", "valor_desc"] = Query(default="recientes"),
+    valor_min: Optional[Decimal] = Query(default=None, allow_inf_nan=False),
+    valor_max: Optional[Decimal] = Query(default=None, allow_inf_nan=False),
+    _user: Usuario = Depends(require_roles("admin", "mantenimiento")),
+    db: Session = Depends(get_db),
+) -> dict:
+    validar_periodo(fecha_inicio, fecha_fin)
+    consulta = lecturas_validas(db, zona, variable, fecha_inicio, fecha_fin, valor_min, valor_max)
+    fecha = LecturaLaboratorio.marca_tiempo
+    valor = LecturaLaboratorio.valor
+    identificador = LecturaLaboratorio.id
+    ordenes = {
+        "recientes": (fecha.desc(), identificador.desc()),
+        "antiguas": (fecha.asc(), identificador.asc()),
+        "valor_asc": (valor.asc().nulls_last(), fecha.desc(), identificador.desc()),
+        "valor_desc": (valor.desc().nulls_last(), fecha.desc(), identificador.desc()),
+    }
+    if orden.startswith("valor") and not variable:
+        raise HTTPException(422, "Selecciona una variable para ordenar por valor.")
+    total = consulta.count()
+    pagina = min(pagina, max(1, (total + por_pagina - 1) // por_pagina))
+    lecturas = (
+        consulta.order_by(*ordenes[orden])
+        .offset((pagina - 1) * por_pagina)
+        .limit(por_pagina)
+        .all()
+    )
+    return {
+        "pagina": pagina,
+        "por_pagina": por_pagina,
+        "total": total,
+        "lecturas": [
+            {
+                "id": lectura.id,
+                "puesto_id": lectura.puesto_id,
+                "variable": lectura.variable,
+                "valor": float(lectura.valor) if lectura.valor is not None else None,
+                "unidad": lectura.unidad,
+                "marca_tiempo": lectura.marca_tiempo,
+            }
+            for lectura in lecturas
+        ],
+    }
 
 
 @router.get("/api/v1/dashboard/resumen", response_model=DashboardResumenResponse)
@@ -102,19 +269,6 @@ def obtener_resumen_dashboard(
             maximo = round(max(vals), 2)
             minimo = round(min(vals), 2)
 
-            # Tendencia comparando ultimo tercio vs primer tercio
-            tendencia = "estable"
-            if len(vals) >= 4:
-                corte = max(1, len(vals) // 3)
-                prom_ini = sum(vals[:corte]) / corte
-                prom_fin = sum(vals[-corte:]) / corte
-                delta = prom_fin - prom_ini
-                umbral_delta = 0.3 if var_name == "temperatura" else (1.0 if var_name == "humedad" else 15.0 if var_name == "consumo_w" else 0.5)
-                if delta > umbral_delta:
-                    tendencia = "subiendo"
-                elif delta < -umbral_delta:
-                    tendencia = "bajando"
-
             kwh_periodo = None
             if var_name == "consumo_w":
                 # E = (P_promedio * horas) / 1000
@@ -128,7 +282,7 @@ def obtener_resumen_dashboard(
                 promedio=promedio,
                 maximo=maximo,
                 minimo=minimo,
-                tendencia=tendencia,
+                tendencia=calcular_tendencia(vals, var_name),
                 energia_kwh_periodo=kwh_periodo,
             )
 
@@ -166,19 +320,12 @@ def exportar_csv(
     variable: Optional[str] = Query(default=None),
     fecha_inicio: Optional[datetime] = Query(default=None),
     fecha_fin: Optional[datetime] = Query(default=None),
+    valor_min: Optional[Decimal] = Query(default=None, allow_inf_nan=False),
+    valor_max: Optional[Decimal] = Query(default=None, allow_inf_nan=False),
     _user: Usuario = Depends(require_roles("admin", "mantenimiento")),
     db: Session = Depends(get_db),
 ) -> StreamingResponse:
-    q = db.query(LecturaLaboratorio).filter(LecturaLaboratorio.es_anomalia.is_(False))
-    if zona:
-        q = q.filter(LecturaLaboratorio.puesto_id == zona.strip().upper())
-    if variable:
-        q = q.filter(LecturaLaboratorio.variable == variable.strip().lower())
-    if fecha_inicio:
-        q = q.filter(LecturaLaboratorio.marca_tiempo >= fecha_inicio)
-    if fecha_fin:
-        q = q.filter(LecturaLaboratorio.marca_tiempo <= fecha_fin)
-
+    q = lecturas_validas(db, zona, variable, fecha_inicio, fecha_fin, valor_min, valor_max)
     rows = q.order_by(LecturaLaboratorio.marca_tiempo.asc()).all()
 
     buffer = io.StringIO()
